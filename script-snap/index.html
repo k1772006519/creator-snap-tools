@@ -1,32 +1,35 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>대본뚝딱 ScriptSnap</title><style>:root{--bg:#07090f;--line:rgba(255,255,255,.11);--text:#f4f6fb;--muted:#a7b0c2;--faint:#7c8699;--violet:#8b5cf6;--cyan:#22d3ee;--ease:cubic-bezier(.22,1,.36,1)}
+<title>대본뚝딱 ScriptSnap</title><style>
+:root{--cream:#FFF8EC;--ink:#3D2C29;--muted:#66504A;--faint:#8A7168;--accent:#9B8CF2;--deep:#6A5ACD;--card:#E9E5FF;--bounce:cubic-bezier(.34,1.65,.5,1)}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;margin:0;color:var(--text);background:radial-gradient(1000px 500px at 85% -10%,rgba(139,92,246,.26),transparent 60%),radial-gradient(850px 460px at -10% 25%,rgba(34,211,238,.16),transparent 60%),radial-gradient(760px 480px at 60% 115%,rgba(244,114,182,.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto;padding:52px 20px 64px;animation:rise .7s var(--ease)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(1.9rem,5.5vw,2.6rem);margin:0 0 12px;letter-spacing:-.02em;line-height:1.15;background:linear-gradient(92deg,#f4f6fb,#c4b5fd 60%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);line-height:1.7;font-size:1.02rem;margin:0 0 6px}
-.note{color:var(--faint);font-size:.9rem;line-height:1.65;margin:0 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
-label{display:block;margin:22px 0 8px;font-weight:700;font-size:.95rem;color:#dbe2ef}
-input,textarea,select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;outline:none;transition:border-color .3s,box-shadow .3s,background .3s}
-input::placeholder,textarea::placeholder{color:var(--faint)}
-input:focus,textarea:focus,select:focus{border-color:rgba(139,92,246,.75);box-shadow:0 0 0 4px rgba(139,92,246,.18);background:rgba(255,255,255,.07)}
-select option{background:#12161f;color:var(--text)}
-textarea{min-height:118px;line-height:1.6;resize:vertical}
-button{padding:13px 22px;border:0;border-radius:999px;background:linear-gradient(92deg,#7c3aed,#2563eb);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:22px 10px 0 0;box-shadow:0 8px 24px rgba(124,58,237,.32);transition:transform .35s var(--ease),box-shadow .35s,filter .35s}
-button:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,58,237,.42);filter:brightness(1.08)}
-button:active{transform:translateY(0) scale(.98)}
-button.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line);box-shadow:none}
-button.secondary:hover{border-color:rgba(139,92,246,.6);background:rgba(255,255,255,.1)}
-#out{min-height:260px;white-space:pre-wrap;background:rgba(255,255,255,.035)}
-#msg{color:#fde68a;min-height:26px;line-height:1.55;margin:16px 0 0;font-size:.95rem}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-@media (max-width:560px){main{padding:36px 16px 52px}button{padding:12px 18px;margin-right:8px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}}.lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:1px solid var(--line);border-radius:999px;background:rgba(13,16,24,.82);backdrop-filter:blur(10px)}
-.lang-toggle button{margin:0;padding:7px 15px;border:0;background:transparent;color:var(--muted);box-shadow:none;font-size:.88rem}
-.lang-toggle button:hover{transform:none;color:var(--text);box-shadow:none;filter:none}
-.lang-toggle button[aria-pressed="true"]{background:linear-gradient(92deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.4)}
+body{margin:0;color:var(--ink);min-height:100vh;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background-color:var(--cream);background-image:radial-gradient(rgba(255,158,94,.20) 2.2px,transparent 2.3px),radial-gradient(rgba(79,179,232,.16) 2.2px,transparent 2.3px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+main{max-width:860px;margin:0 auto;padding:68px 22px 80px;animation:pop .7s var(--bounce) backwards}
+@keyframes pop{0%{opacity:0;transform:translateY(26px) scale(.97)}60%{opacity:1}100%{opacity:1;transform:none}}
+h1{display:inline-block;font-size:clamp(2rem,5.5vw,2.9rem);margin:0 0 16px;letter-spacing:-.035em;line-height:1.15;font-weight:900;background:linear-gradient(transparent 62%,var(--card) 62%,var(--card) 94%,transparent 94%);padding:0 .08em;border-radius:.12em}
+.sub{color:#5C4741;line-height:1.72;max-width:640px;font-size:1.04rem;font-weight:600;margin:0 0 8px}
+.note{color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.65;margin:18px 0 4px;padding:15px 19px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.3deg)}
+label{display:block;margin:30px 0 10px;font-weight:900;font-size:.97rem;letter-spacing:-.01em}
+input,textarea,select{width:100%;padding:16px 19px;line-height:1.55;border-radius:20px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:600;outline:none;box-shadow:3px 3px 0 rgba(61,44,41,.18);transition:box-shadow .3s,transform .35s var(--bounce)}
+input::placeholder,textarea::placeholder{color:var(--faint);font-weight:600}
+input:focus,textarea:focus,select:focus{box-shadow:4px 5px 0 var(--accent);transform:translateY(-2px)}
+textarea{min-height:122px;line-height:1.65;resize:vertical}
+button{min-height:54px;padding:15px 30px;border:2.5px solid var(--ink);border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:900;cursor:pointer;margin:26px 10px 0 0;box-shadow:4px 4px 0 var(--ink);transition:transform .4s var(--bounce),box-shadow .3s,filter .25s}
+button:hover{transform:translateY(-3px) rotate(-.6deg) scale(1.03);box-shadow:5px 7px 0 var(--ink);filter:brightness(1.06)}
+button:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+button.secondary{background:#fff;color:var(--ink)}
+button.secondary:hover{background:var(--card)}
+#out{min-height:260px;white-space:pre-wrap;background:var(--card)}
+#msg{color:var(--deep);min-height:28px;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
+:focus-visible{outline:3px solid #4FB3E8;outline-offset:3px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+.lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.lang-toggle button{margin:0;padding:7px 16px;border:0;background:transparent;color:var(--muted);box-shadow:none;font-size:.9rem;font-weight:800}
+.lang-toggle button:hover{transform:scale(1.06);color:var(--ink);box-shadow:none;filter:none}
+.lang-toggle button:active{transform:scale(.94);box-shadow:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
 <h1>대본뚝딱 ScriptSnap</h1><p class="sub">목표 길이에 맞춘 구간별 대본 구조를 만듭니다. / A timed script structure for your target length.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
