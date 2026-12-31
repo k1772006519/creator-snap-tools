@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자막뚝딱 CaptionSnap</title><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#111827;color:#f9fafb}main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 8px}.sub{color:#d1d5db;line-height:1.6}label{display:block;margin:16px 0 6px;font-weight:600}input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #4b5563;background:#1f2937;color:#fff;font:inherit}textarea{min-height:110px}button{padding:11px 16px;border:0;border-radius:10px;background:#facc15;color:#111;font-weight:700;cursor:pointer;margin:16px 8px 0 0}button.secondary{background:#374151;color:#fff}#out{min-height:260px;white-space:pre-wrap}#msg{color:#fde68a;min-height:24px;line-height:1.5}.note{color:#9ca3af;font-size:14px;line-height:1.6}</style></head><body><main>
+<h1>자막뚝딱 CaptionSnap</h1><p class="sub">대본을 SRT·VTT 자막으로 나눕니다. 음성 인식은 하지 않습니다. / Split a script into SRT/VTT captions. No speech recognition.</p>
+<p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
+<label for="script">대본 / Script</label><textarea id="script" data-field placeholder="여기에 대본을 붙여 넣으세요 / Paste your script"></textarea><label for="duration">전체 길이(초) / Duration (sec)</label><input id="duration" data-field type="number" value="30"><label for="maxChars">한 줄 최대 글자 수 (6~40) / Max chars per line</label><input id="maxChars" data-field type="number" value="18">
+<button id="run" type="button">만들기 / Generate</button>
+<button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
+<p id="msg" role="status"></p>
+<label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+</main>
+<script>window.DOWNLOAD_NAME="captions.txt";</script>
+<script data-core>
+
+function cleanText(v){let s=String(v??'');let removed=false;
+ const before=s;
+ s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+ s=s.replace(/<[^>]+>/g,' ');
+ s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
+ s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
+ s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
+ s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ removed = s!==before.trim();
+ return {text:s,removed};}
+function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
+function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
+ for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[0-9A-Za-z가-힣]/.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
+ return {list:out,removed:c.removed};}
+function warnRemoved(w,c){if(c&&c.removed)w.push('개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.');}
+function intIn(v,min,max,label){const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw new Error(label+'은(는) '+min+'~'+max+' 정수여야 합니다. / '+label+' must be an integer '+min+'-'+max+'.');return n;}
+function hasDigit(s){return /\d/.test(s);}
+
+
+function splitSentences(s){const parts=[];let cur='';
+ for(let i=0;i<s.length;i++){const ch=s[i];cur+=ch;
+  if('。!?'.includes(ch)||ch==='\n'){if(cur.trim())parts.push(cur.trim());cur='';}
+  else if(ch==='.'){const prev=s[i-1]||'',next=s[i+1]||'';
+   const decimal=/\d/.test(prev)&&/\d/.test(next);
+   const abbrev=/(?:^|\s)(?:Dr|Mr|Mrs|Ms|Prof|e\.g|i\.e)\.$/.test(cur);
+   if(!decimal&&!abbrev&&(next===''||/\s/.test(next))){parts.push(cur.trim());cur='';}}}
+ if(cur.trim())parts.push(cur.trim());return parts.filter(p=>/[0-9A-Za-z가-힣]/.test(p));}
+function wrap(s,max){const words=s.split(/\s+/),lines=[];let line='';
+ for(const w of words){if(w.length>max){if(line)lines.push(line);for(let i=0;i<w.length;i+=max)lines.push(w.slice(i,i+max));line='';}
+  else if((line+' '+w).trim().length>max){lines.push(line);line=w;}else line=(line+' '+w).trim();}
+ if(line)lines.push(line);const cues=[];for(let i=0;i<lines.length;i+=2)cues.push(lines.slice(i,i+2).join('\n'));return cues;}
+function fmt(sec,vtt){sec=Math.max(0,sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60),ms=Math.round((sec-Math.floor(sec))*1000);
+ const p=(n,l=2)=>String(n).padStart(l,'0');return p(h)+':'+p(m)+':'+p(s)+(vtt?'.':',')+p(ms,3);}
+function run(input){const warnings=[];const c=need(input.script,'대본 / Script');warnRemoved(warnings,c);
+ const duration=Number(input.duration);if(!Number.isFinite(duration)||duration<=0||duration>86400)throw new Error('전체 길이는 0보다 크고 86400초 이하여야 합니다. / Duration must be >0 and <=86400 seconds.');
+ const max=intIn(input.maxChars,6,40,'한 줄 글자 수 / Max chars');
+ const texts=[];for(const s of splitSentences(c.text))texts.push(...wrap(s,max));
+ if(!texts.length)throw new Error('자막으로 만들 문장이 없습니다. / No caption sentences found.');
+ const weights=texts.map(t=>Math.max(1,t.replace(/\s/g,'').length));const total=weights.reduce((a,b)=>a+b,0);
+ let t=0;const cues=texts.map((text,i)=>{const start=t;const end=i===texts.length-1?duration:t+duration*weights[i]/total;t=end;return{start,end,text};});
+ const srt=cues.map((q,i)=>(i+1)+'\n'+fmt(q.start,false)+' --> '+fmt(q.end,false)+'\n'+q.text).join('\n\n');
+ const vtt='WEBVTT\n\n'+cues.map(q=>fmt(q.start,true)+' --> '+fmt(q.end,true)+'\n'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('\n\n');
+ if(cues.some(q=>q.end-q.start<0.8))warnings.push('0.8초보다 짧은 자막이 있습니다. 전체 길이를 늘리거나 대본을 줄이세요. / Some cues are under 0.8s.');
+ return{text:'[SRT]\n'+srt+'\n\n[VTT]\n'+vtt,warnings,cues,srt,vtt};}
+globalThis.ToolCore={run,splitSentences};
+
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+$('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
+ catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});
+$('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
+
+</script>
+</body></html>

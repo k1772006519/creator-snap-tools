@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>댓글뚝딱 CommentSnap</title><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#111827;color:#f9fafb}main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 8px}.sub{color:#d1d5db;line-height:1.6}label{display:block;margin:16px 0 6px;font-weight:600}input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #4b5563;background:#1f2937;color:#fff;font:inherit}textarea{min-height:110px}button{padding:11px 16px;border:0;border-radius:10px;background:#facc15;color:#111;font-weight:700;cursor:pointer;margin:16px 8px 0 0}button.secondary{background:#374151;color:#fff}#out{min-height:260px;white-space:pre-wrap}#msg{color:#fde68a;min-height:24px;line-height:1.5}.note{color:#9ca3af;font-size:14px;line-height:1.6}</style></head><body><main>
+<h1>댓글뚝딱 CommentSnap</h1><p class="sub">댓글 목적에 맞는 답글 후보를 만듭니다. 개인정보는 반복하지 않습니다. / Reply ideas that never repeat personal info.</p>
+<p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
+<label for="comment">댓글 원문 / Comment</label><textarea id="comment" data-field placeholder="댓글을 붙여 넣으세요"></textarea><label for="purpose">목적 / Purpose</label><select id="purpose" data-field><option value="thanks">감사 / Thanks</option><option value="question">질문 답변 / Question</option><option value="calm">차분한 대응 / Calm</option></select><label for="count">후보 수 (3~6) / Count</label><input id="count" data-field type="number" value="3"><label for="language">언어 / Language</label><select id="language" data-field><option value="ko">한국어</option><option value="en">English</option><option value="both">둘 다 / Both</option></select>
+<button id="run" type="button">만들기 / Generate</button>
+<button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
+<p id="msg" role="status"></p>
+<label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+</main>
+<script>window.DOWNLOAD_NAME="comment-replies.txt";</script>
+<script data-core>
+
+function cleanText(v){let s=String(v??'');let removed=false;
+ const before=s;
+ s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+ s=s.replace(/<[^>]+>/g,' ');
+ s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
+ s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
+ s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
+ s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ removed = s!==before.trim();
+ return {text:s,removed};}
+function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
+function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
+ for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[0-9A-Za-z가-힣]/.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
+ return {list:out,removed:c.removed};}
+function warnRemoved(w,c){if(c&&c.removed)w.push('개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.');}
+function intIn(v,min,max,label){const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw new Error(label+'은(는) '+min+'~'+max+' 정수여야 합니다. / '+label+' must be an integer '+min+'-'+max+'.');return n;}
+function hasDigit(s){return /\d/.test(s);}
+
+
+function run(input){const warnings=[];const raw=String(input.comment||'');
+ if(/https?:\/\//i.test(raw))warnings.push('링크가 있는 댓글입니다. 스팸이면 답글보다 숨기기·신고를 먼저 검토하세요. / Link detected; consider hiding/reporting spam first.');
+ const c=need(raw,'댓글 / Comment');warnRemoved(warnings,c);
+ const count=intIn(input.count,3,6,'후보 수 / Count');
+ const purpose=input.purpose||'thanks';const lang=input.language||'ko';
+ const ko={thanks:['봐주셔서 감사합니다. 다음 영상도 정성껏 준비하겠습니다.','따뜻한 댓글 감사합니다. 큰 힘이 됩니다.','함께 봐주셔서 감사합니다. 좋은 하루 보내세요.','댓글 남겨주셔서 감사합니다. 다음 이야기도 기대해 주세요.','응원 감사합니다. 더 좋은 장면으로 보답하겠습니다.','소중한 의견 감사합니다. 잘 새겨듣겠습니다.'],
+ question:['좋은 질문 감사합니다. [확인 후 알려드릴게요]','궁금해해 주셔서 감사합니다. 확인해서 정확히 알려드리겠습니다.','질문 감사합니다. [확인 후 알려드릴게요]','알려주셔서 감사합니다. 놓치지 않고 확인하겠습니다.','좋은 지적 감사합니다. 확인 후 답변드리겠습니다.','문의 감사합니다. [확인 후 알려드릴게요]'],
+ calm:['의견 주셔서 감사합니다. 차분히 살펴보고 개선하겠습니다.','불편하셨다면 죄송합니다. 더 나은 영상으로 보답하겠습니다.','솔직한 말씀 감사합니다. 참고하겠습니다.','말씀 감사합니다. 부족한 부분은 고쳐나가겠습니다.','의견 감사합니다. 다음 영상에 반영해 보겠습니다.','지적 감사합니다. 겸허히 받아들이겠습니다.']};
+ const en={thanks:['Thank you for watching. I will prepare the next video with care.','Thank you for the kind comment. It means a lot.','Thanks for being here. Have a great day.','Thank you for commenting. Stay tuned for the next story.','Thanks for the support. I will bring better scenes.','Thank you for sharing your thoughts.'],
+ question:['Great question, thank you. [I will check and let you know]','Thanks for asking. I will check and reply accurately.','Thank you for the question. [I will check and let you know]','Thanks for pointing that out. I will check it.','Good catch, thank you. I will confirm and reply.','Thanks for asking. [I will check and let you know]'],
+ calm:['Thank you for your feedback. I will review and improve.','Sorry for the inconvenience. I will do better next time.','Thank you for being honest. I will take it on board.','Thanks for the note. I will fix what is lacking.','Thank you. I will reflect this in the next video.','Thanks for the feedback. I accept it humbly.']};
+ let pool=lang==='en'?en[purpose]:lang==='both'?ko[purpose].flatMap((x,i)=>[x,en[purpose][i]]):ko[purpose];
+ const items=pool.slice(0,count);
+ return{text:items.map((x,i)=>(i+1)+'. '+x).join('\n'),warnings,items};}
+globalThis.ToolCore={run};
+
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+$('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
+ catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});
+$('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
+
+</script>
+</body></html>

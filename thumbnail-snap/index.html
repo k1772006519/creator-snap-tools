@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썸네일뚝딱 ThumbnailSnap</title><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#111827;color:#f9fafb}main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 8px}.sub{color:#d1d5db;line-height:1.6}label{display:block;margin:16px 0 6px;font-weight:600}input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #4b5563;background:#1f2937;color:#fff;font:inherit}textarea{min-height:110px}button{padding:11px 16px;border:0;border-radius:10px;background:#facc15;color:#111;font-weight:700;cursor:pointer;margin:16px 8px 0 0}button.secondary{background:#374151;color:#fff}#out{min-height:260px;white-space:pre-wrap}#msg{color:#fde68a;min-height:24px;line-height:1.5}.note{color:#9ca3af;font-size:14px;line-height:1.6}</style></head><body><main>
+<h1>썸네일뚝딱 ThumbnailSnap</h1><p class="sub">주제에서 썸네일 문구 후보를 만듭니다. 없는 숫자는 만들지 않습니다. / Thumbnail text ideas without invented numbers.</p>
+<p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
+<label for="topic">주제 / Topic</label><input id="topic" data-field type="text" value="예: 제주 카페 투어"><label for="keywords">키워드 (쉼표 구분) / Keywords</label><input id="keywords" data-field type="text" value="오션뷰, 노을"><label for="count">후보 수 (3~12) / Count</label><input id="count" data-field type="number" value="6"><label for="language">언어 / Language</label><select id="language" data-field><option value="ko">한국어</option><option value="en">English</option><option value="both">둘 다 / Both</option></select>
+<button id="run" type="button">만들기 / Generate</button>
+<button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
+<p id="msg" role="status"></p>
+<label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+</main>
+<script>window.DOWNLOAD_NAME="thumbnail-phrases.txt";</script>
+<script data-core>
+
+function cleanText(v){let s=String(v??'');let removed=false;
+ const before=s;
+ s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+ s=s.replace(/<[^>]+>/g,' ');
+ s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
+ s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
+ s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
+ s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ removed = s!==before.trim();
+ return {text:s,removed};}
+function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
+function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
+ for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[0-9A-Za-z가-힣]/.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
+ return {list:out,removed:c.removed};}
+function warnRemoved(w,c){if(c&&c.removed)w.push('개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.');}
+function intIn(v,min,max,label){const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw new Error(label+'은(는) '+min+'~'+max+' 정수여야 합니다. / '+label+' must be an integer '+min+'-'+max+'.');return n;}
+function hasDigit(s){return /\d/.test(s);}
+
+
+function run(input){const warnings=[];const t=need(input.topic,'주제 / Topic');warnRemoved(warnings,t);
+ const kw=keywords(input.keywords);warnRemoved(warnings,kw);
+ const count=intIn(input.count,3,12,'후보 수 / Count');
+ const lang=input.language||'ko';const topic=t.text;const k=kw.list[0]||topic;
+ const ko=[topic+', 직접 해봤습니다','왜 '+topic+'일까?',k+', 놓치면 아쉬운 장면','처음 본 '+topic,topic+'의 진짜 분위기','알고 보면 다른 '+k,topic+', 이 장면이 핵심','조용히 빠져드는 '+k,topic+' 시작부터 끝까지','다시 보게 되는 '+k,topic+', 생각보다 달랐다',k+' 하나로 충분했다'];
+ const en=[topic+', up close','Why '+topic+'?','The moment: '+k,'First look at '+topic,'Inside '+topic,'What makes '+k+' special',topic+', the key scene','Quietly hooked on '+k,topic+' from start to finish','The '+k+' replay moment',topic+', not what I expected',k+' says it all'];
+ let pool=lang==='en'?en:lang==='both'?ko.flatMap((x,i)=>[x,en[i]]):ko;
+ const seen=new Set();pool=pool.filter(x=>{const key=x.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+ const scored=pool.map(text=>{let score=100-Math.abs(text.length-(lang==='en'?24:14))*2;if(text.includes(topic)||text.includes(k))score+=10;return{text,score};})
+  .sort((a,b)=>b.score-a.score).slice(0,count);
+ return{text:scored.map((x,i)=>(i+1)+'. '+x.text+'  ('+x.score+'점)').join('\n'),warnings,items:scored};}
+globalThis.ToolCore={run};
+
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+$('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
+ catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});
+$('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
+
+</script>
+</body></html>
