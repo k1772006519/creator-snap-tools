@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>유튜브 링크 숏츠 양산기 Shorts Planner</title><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#111827;color:#f9fafb}main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 8px}.sub{color:#d1d5db;line-height:1.6}label{display:block;margin:16px 0 6px;font-weight:600}input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #4b5563;background:#1f2937;color:#fff;font:inherit}textarea{min-height:110px}button{padding:11px 16px;border:0;border-radius:10px;background:#facc15;color:#111;font-weight:700;cursor:pointer;margin:16px 8px 0 0}button.secondary{background:#374151;color:#fff}#out{min-height:260px;white-space:pre-wrap}#msg{color:#fde68a;min-height:24px;line-height:1.5}.note{color:#9ca3af;font-size:14px;line-height:1.6}</style></head><body><main>
+<title>유튜브 링크 숏츠 양산기 Shorts Planner</title><style>:root{--bg:#07090f;--line:rgba(255,255,255,.11);--text:#f4f6fb;--muted:#a7b0c2;--faint:#7c8699;--violet:#8b5cf6;--cyan:#22d3ee;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;margin:0;color:var(--text);background:radial-gradient(1000px 500px at 85% -10%,rgba(139,92,246,.26),transparent 60%),radial-gradient(850px 460px at -10% 25%,rgba(34,211,238,.16),transparent 60%),radial-gradient(760px 480px at 60% 115%,rgba(244,114,182,.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:52px 20px 64px;animation:rise .7s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.9rem,5.5vw,2.6rem);margin:0 0 12px;letter-spacing:-.02em;line-height:1.15;background:linear-gradient(92deg,#f4f6fb,#c4b5fd 60%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.7;font-size:1.02rem;margin:0 0 6px}
+.note{color:var(--faint);font-size:.9rem;line-height:1.65;margin:0 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+label{display:block;margin:22px 0 8px;font-weight:700;font-size:.95rem;color:#dbe2ef}
+input,textarea,select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;outline:none;transition:border-color .3s,box-shadow .3s,background .3s}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:focus,textarea:focus,select:focus{border-color:rgba(139,92,246,.75);box-shadow:0 0 0 4px rgba(139,92,246,.18);background:rgba(255,255,255,.07)}
+select option{background:#12161f;color:var(--text)}
+textarea{min-height:118px;line-height:1.6;resize:vertical}
+button{padding:13px 22px;border:0;border-radius:999px;background:linear-gradient(92deg,#7c3aed,#2563eb);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:22px 10px 0 0;box-shadow:0 8px 24px rgba(124,58,237,.32);transition:transform .35s var(--ease),box-shadow .35s,filter .35s}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,58,237,.42);filter:brightness(1.08)}
+button:active{transform:translateY(0) scale(.98)}
+button.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line);box-shadow:none}
+button.secondary:hover{border-color:rgba(139,92,246,.6);background:rgba(255,255,255,.1)}
+#out{min-height:260px;white-space:pre-wrap;background:rgba(255,255,255,.035)}
+#msg{color:#fde68a;min-height:26px;line-height:1.55;margin:16px 0 0;font-size:.95rem}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:560px){main{padding:36px 16px 52px}button{padding:12px 18px;margin-right:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}}.lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:1px solid var(--line);border-radius:999px;background:rgba(13,16,24,.82);backdrop-filter:blur(10px)}
+.lang-toggle button{margin:0;padding:7px 15px;border:0;background:transparent;color:var(--muted);box-shadow:none;font-size:.88rem}
+.lang-toggle button:hover{transform:none;color:var(--text);box-shadow:none;filter:none}
+.lang-toggle button[aria-pressed="true"]{background:linear-gradient(92deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.4)}
+</style></head><body><main>
 <h1>유튜브 링크 숏츠 양산기 Shorts Planner</h1><p class="sub">링크와 반응 타임스탬프로 숏츠 구간 계획을 만듭니다. 영상 다운로드·편집은 하지 않습니다. / Plan Shorts segments from a link and reaction timestamps. No downloading or editing.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
 <label for="url">유튜브 링크 / YouTube link</label><input id="url" data-field type="text" value="https://youtu.be/…"><label for="topic">주제 / Topic</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="duration">원본 전체 길이(초) / Duration (sec)</label><input id="duration" data-field type="number" value="600"><label for="segment">구간 길이(초, 10~180) / Segment (sec)</label><input id="segment" data-field type="number" value="30"><label for="count">구간 수 (1~20) / Count</label><input id="count" data-field type="number" value="5"><label for="signals">반응 타임스탬프 (예: 1:20, 3분 5초) / Reaction timestamps</label><textarea id="signals" data-field placeholder="댓글에서 본 타임스탬프를 붙여 넣으세요"></textarea>
@@ -83,5 +110,59 @@ $('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('ms
 $('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
  const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
 
+</script>
+<script>
+(function(){
+  var PH={'댓글을 붙여 넣으세요':'Paste the comment',
+          '댓글에서 본 타임스탬프를 붙여 넣으세요':'Paste timestamps from the comments',
+          '00:00 시작\n대본을 붙여 넣으세요':'00:00 Start\nPaste your script'};
+  var lang='ko';
+  try{lang=localStorage.getItem('creator-snap-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');}catch(e){}
+  if(lang!=='en')lang='ko';
+
+  var bar=document.createElement('div');
+  bar.className='lang-toggle'; bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','언어 선택 / Language');
+  bar.innerHTML='<button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button>';
+  document.body.appendChild(bar);
+
+  var main=document.querySelector('main');
+  var nodes=[];
+  (function walk(el){
+    for(var i=0;i<el.childNodes.length;i++){
+      var n=el.childNodes[i];
+      if(n.nodeType===3 && n.nodeValue.indexOf(' / ')>-1) nodes.push({node:n,orig:n.nodeValue});
+      else if(n.nodeType===1 && n.tagName!=='SCRIPT' && n.tagName!=='TEXTAREA') walk(n);
+    }
+  })(main);
+  var phs=[];
+  main.querySelectorAll('[placeholder]').forEach(function(el){
+    phs.push({el:el,orig:el.getAttribute('placeholder')});
+  });
+
+  function pick(orig){
+    var i=orig.indexOf(' / ');
+    if(i<0) return orig;
+    return lang==='ko' ? orig.slice(0,i) : orig.slice(i+3);
+  }
+  function apply(){
+    document.documentElement.lang=lang;
+    nodes.forEach(function(it){it.node.nodeValue=pick(it.orig);});
+    phs.forEach(function(it){
+      it.el.placeholder = it.orig.indexOf(' / ')>-1 ? pick(it.orig)
+        : (lang==='en' && PH[it.orig] ? PH[it.orig] : it.orig);
+    });
+    bar.querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang?'true':'false');
+    });
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    lang=b.getAttribute('data-lang');
+    try{localStorage.setItem('creator-snap-lang',lang);}catch(err){}
+    apply();
+  });
+  apply();
+})();
 </script>
 </body></html>
