@@ -28,9 +28,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .lang-toggle button:hover{transform:scale(1.06);color:var(--ink);box-shadow:none;filter:none}
 .lang-toggle button:active{transform:scale(.94);box-shadow:none}
 .lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
+.back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
+.back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
+<a class="back" href="../">← 도구 모음으로 / All tools</a>
 <h1>자막뚝딱 CaptionSnap</h1><p class="sub">대본을 SRT·VTT 자막으로 나눕니다. 음성 인식은 하지 않습니다. / Split a script into SRT/VTT captions. No speech recognition.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
 <label for="script">대본 / Script</label><textarea id="script" data-field placeholder="여기에 대본을 붙여 넣으세요 / Paste your script"></textarea><label for="duration">전체 길이(초) / Duration (sec)</label><input id="duration" data-field type="number" value="30"><label for="maxChars">한 줄 최대 글자 수 (6~40) / Max chars per line</label><input id="maxChars" data-field type="number" value="18">
