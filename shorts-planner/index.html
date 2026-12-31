@@ -31,18 +31,28 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
 .back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
 .back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.howto{margin:22px 0 6px;padding:20px 22px 16px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.howto h2{margin:0 0 12px;font-size:1.08rem;font-weight:900;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:1.4em;line-height:1.75;font-weight:600;color:#4A3833}
+.howto .ex{margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);line-height:1.65;font-weight:600;font-size:.95rem}
+.howto .warn{margin:12px 0 4px;color:var(--deep);line-height:1.65;font-weight:800;font-size:.93rem}
+.use{margin:22px 0 0;padding:18px 22px 14px;border:2.5px dashed var(--ink);border-radius:24px;background:#fff;line-height:1.75;font-weight:600;color:#4A3833}
+.use h2{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+.use p{margin:0 0 6px}
 @media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
 <a class="back" href="../">← 도구 모음으로 / All tools</a>
 <h1>유튜브 링크 숏츠 양산기 Shorts Planner</h1><p class="sub">링크와 반응 타임스탬프로 숏츠 구간 계획을 만듭니다. 영상 다운로드·편집은 하지 않습니다. / Plan Shorts segments from a link and reaction timestamps. No downloading or editing.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
-<label for="url">유튜브 링크 / YouTube link</label><input id="url" data-field type="text" value="https://youtu.be/…"><label for="topic">주제 / Topic</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="duration">원본 전체 길이(초) / Duration (sec)</label><input id="duration" data-field type="number" value="600"><label for="segment">구간 길이(초, 10~180) / Segment (sec)</label><input id="segment" data-field type="number" value="30"><label for="count">구간 수 (1~20) / Count</label><input id="count" data-field type="number" value="5"><label for="signals">반응 타임스탬프 (예: 1:20, 3분 5초) / Reaction timestamps</label><textarea id="signals" data-field placeholder="댓글에서 본 타임스탬프를 붙여 넣으세요"></textarea>
+<section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>원본 유튜브 링크를 붙여 넣으세요. / Paste the original YouTube link.</li><li>원본 길이, 숏츠 구간 길이와 개수를 정하세요. / Set the original length, segment length, and count.</li><li>댓글에서 본 반응 타임스탬프를 넣고 만들기를 누르세요. / Add reaction timestamps from comments, then press Generate.</li></ol><p class="ex"><strong>예시 / Example</strong> 10분 영상 + 반응 1:20, 3분 5초 → 반응 구간을 우선한 30초 구간 5개 계획 / 10-min video plus reactions at 1:20 and 3:05 → five 30-sec segment plans, reactions first</p><p class="warn">주의: 구간 계획만 만듭니다. 영상 다운로드·자르기·편집은 하지 않습니다. / Note: This only plans segments. It does not download, cut, or edit video.</p></section>
+<label for="url">원본 유튜브 링크 / Original YouTube link</label><input id="url" data-field type="text" value="https://youtu.be/…"><label for="topic">영상 주제 (제목 후보에 사용) / Video topic (used in title ideas)</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="duration">원본 전체 길이(초) / Original video length (sec)</label><input id="duration" data-field type="number" value="600"><label for="segment">숏츠 한 구간 길이(초, 10~180) / Length of each Short segment (sec, 10-180)</label><input id="segment" data-field type="number" value="30"><label for="count">만들 구간 수 (1~20) / Number of segments (1-20)</label><input id="count" data-field type="number" value="5"><label for="signals">반응 타임스탬프 (예: 1:20, 3분 5초) — 댓글에서 복사 / Reaction timestamps from comments (e.g. 1:20)</label><textarea id="signals" data-field placeholder="댓글에서 본 타임스탬프를 붙여 넣으세요"></textarea>
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+<section class="use"><h2>결과 활용법 / Using the result</h2><p>계획의 구간 시간대로 원본을 잘라 편집하세요. / Cut the original video at the planned segment times.</p><p>제목 후보와 자막 첫 줄은 숏츠 제목과 첫 화면 자막으로 쓰세요. / Use the title idea and first caption line for the Short.</p><p>자르기 전에 원본 구간을 직접 확인하세요. / Watch each segment before cutting.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>구간 계획을 복사해 다른 AI에 붙여 넣으세요. / Copy the segment plan into another AI.</p><p>프롬프트 예시: “이 구간 계획으로 제목과 고정댓글을 만들어 줘.” / Prompt example: “Make a title and pinned comment from this segment plan.”</p></section>
 </main>
 <script>window.DOWNLOAD_NAME="shorts-plan.txt";</script>
 <script data-core>

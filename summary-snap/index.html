@@ -31,19 +31,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
 .back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
 .back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.howto{margin:22px 0 6px;padding:20px 22px 16px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.howto h2{margin:0 0 12px;font-size:1.08rem;font-weight:900;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:1.4em;line-height:1.75;font-weight:600;color:#4A3833}
+.howto .ex{margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);line-height:1.65;font-weight:600;font-size:.95rem}
+.howto .warn{margin:12px 0 4px;color:var(--deep);line-height:1.65;font-weight:800;font-size:.93rem}
+.use{margin:22px 0 0;padding:18px 22px 14px;border:2.5px dashed var(--ink);border-radius:24px;background:#fff;line-height:1.75;font-weight:600;color:#4A3833}
+.use h2{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+.use p{margin:0 0 6px}
 @media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
 <a class="back" href="../">← 도구 모음으로 / All tools</a>
 <h1>요약뚝딱 SummarySnap</h1><p class="sub">대본·자막 원문을 요약하고 실제 타임스탬프로만 챕터를 만듭니다. / Summarize source text; chapters only from real timestamps.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
-<label for="text">원문 / Source text</label><textarea id="text" data-field placeholder="00:00 시작
-대본을 붙여 넣으세요"></textarea><label for="points">핵심 포인트 수 (3~7) / Key points</label><input id="points" data-field type="number" value="3"><label><input id="chapters" data-field type="checkbox" style="width:auto"> 챕터 포함 / Include chapters</label>
+<section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>대본이나 자막 원문을 붙여 넣으세요. 타임스탬프가 있으면 그대로 두세요. / Paste your script or captions, keeping any timestamps.</li><li>핵심 포인트 수와 챕터 포함 여부를 정하세요. / Set key points and whether to include chapters.</li><li>만들기를 누르면 한 줄 요약·요약·핵심 포인트가 나옵니다. / Press Generate for a one-line summary, summary, and key points.</li></ol><p class="ex"><strong>예시 / Example</strong> “00:00 시작 … 01:30 노을 …” 원문 → 요약과 00:00·01:30 챕터 / Source with “00:00 Start … 01:30 Sunset …” → summary plus 00:00 and 01:30 chapters</p><p class="warn">주의: 원문 문장을 골라 요약합니다. 원문에 없는 내용은 만들지 않고, 챕터는 원문 타임스탬프만 씁니다. / Note: It picks sentences from your source, invents nothing, and chapters use only source timestamps.</p></section>
+<label for="text">대본·자막 원문 (타임스탬프 있으면 포함) / Script or captions (keep timestamps if any)</label><textarea id="text" data-field placeholder="00:00 시작
+대본을 붙여 넣으세요"></textarea><label for="points">핵심 포인트 수 (3~7) / Number of key points (3-7)</label><input id="points" data-field type="number" value="3"><label><input id="chapters" data-field type="checkbox" style="width:auto"> 챕터 포함 (원문 타임스탬프만 사용) / Include chapters (source timestamps only)</label>
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+<section class="use"><h2>결과 활용법 / Using the result</h2><p>요약은 설명란 맨 위에, 챕터는 설명란 아래에 붙이세요. / Put the summary at the top of the description and chapters below it.</p><p>한 줄 요약은 고정댓글이나 커뮤니티 글 첫 줄로 쓰세요. / Use the one-line summary as a pinned comment or community post opener.</p><p>챕터 시간은 원본과 맞는지 한 번 확인하세요. / Check chapter times against the video once.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>요약 결과를 복사해 다른 AI에 붙여 넣으세요. / Copy the summary into another AI.</p><p>프롬프트 예시: “이 요약을 커뮤니티 글 말투로 바꿔 줘.” / Prompt example: “Rewrite this summary as a friendly community post.”</p></section>
 </main>
 <script>window.DOWNLOAD_NAME="summary.txt";</script>
 <script data-core>

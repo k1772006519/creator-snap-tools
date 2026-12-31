@@ -31,18 +31,28 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
 .back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
 .back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.howto{margin:22px 0 6px;padding:20px 22px 16px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.howto h2{margin:0 0 12px;font-size:1.08rem;font-weight:900;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:1.4em;line-height:1.75;font-weight:600;color:#4A3833}
+.howto .ex{margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);line-height:1.65;font-weight:600;font-size:.95rem}
+.howto .warn{margin:12px 0 4px;color:var(--deep);line-height:1.65;font-weight:800;font-size:.93rem}
+.use{margin:22px 0 0;padding:18px 22px 14px;border:2.5px dashed var(--ink);border-radius:24px;background:#fff;line-height:1.75;font-weight:600;color:#4A3833}
+.use h2{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+.use p{margin:0 0 6px}
 @media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
 <a class="back" href="../">← 도구 모음으로 / All tools</a>
 <h1>해시태그뚝딱 HashtagSnap</h1><p class="sub">핵심·발견·틈새 그룹 해시태그 세트를 만듭니다. / Core, discovery, and niche hashtag sets.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
-<label for="topic">주제 / Topic</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="keywords">키워드 (쉼표 구분) / Keywords</label><input id="keywords" data-field type="text" value="포르투갈, 트램"><label for="platform">플랫폼 / Platform</label><select id="platform" data-field><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select><label for="count">개수 (5~30) / Count</label><input id="count" data-field type="number" value="15"><label for="language">언어 / Language</label><select id="language" data-field><option value="ko">한국어</option><option value="en">English</option></select>
+<section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>영상 주제를 적으세요. / Write your video topic.</li><li>키워드와 플랫폼(유튜브·인스타그램·틱톡)을 고르세요. / Add keywords and pick the platform.</li><li>개수와 언어를 정하고 만들기를 누르세요. / Set the count and language, then press Generate.</li></ol><p class="ex"><strong>예시 / Example</strong> “제주여행” 입력 → #제주여행 #카페 #노을 … 세트 복사 / Enter “Jeju trip” → copy a set like #JejuTrip #Cafe #Sunset</p><p class="warn">주의: 주제와 키워드에서 만든 태그입니다. 실제 검색량은 보장하지 않습니다. / Note: Tags are built from your topic and keywords. Search volume is not guaranteed.</p></section>
+<label for="topic">영상 주제 / Video topic</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="keywords">키워드 (쉼표 구분, 비워도 됨) / Keywords (comma separated, optional)</label><input id="keywords" data-field type="text" value="포르투갈, 트램"><label for="platform">올릴 플랫폼 / Platform you will post on</label><select id="platform" data-field><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select><label for="count">해시태그 개수 (5~30) / Number of hashtags (5-30)</label><input id="count" data-field type="number" value="15"><label for="language">태그 언어 / Tag language</label><select id="language" data-field><option value="ko">한국어</option><option value="en">English</option></select>
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+<section class="use"><h2>결과 활용법 / Using the result</h2><p>추천 세트를 복사해 설명란 맨 아래에 붙이세요. / Copy the recommended set to the bottom of your description.</p><p>유튜브는 제목 위에 첫 3개가 표시됩니다. 제목용 첫 3개를 확인하세요. / YouTube shows the first 3 above the title, so check those three.</p><p>인스타그램과 틱톡은 캡션 끝에 붙이면 됩니다. / On Instagram and TikTok, paste them at the end of the caption.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>해시태그 세트를 복사해 다른 AI에 붙여 넣으세요. / Copy the hashtag set into another AI.</p><p>프롬프트 예시: “이 해시태그 중 조회수에 도움 될 10개만 골라 이유를 알려 줘.” / Prompt example: “Pick 10 of these hashtags most likely to help views, with reasons.”</p></section>
 </main>
 <script>window.DOWNLOAD_NAME="hashtags.txt";</script>
 <script data-core>

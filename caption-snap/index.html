@@ -31,18 +31,28 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
 .back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
 .back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.howto{margin:22px 0 6px;padding:20px 22px 16px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.howto h2{margin:0 0 12px;font-size:1.08rem;font-weight:900;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:1.4em;line-height:1.75;font-weight:600;color:#4A3833}
+.howto .ex{margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);line-height:1.65;font-weight:600;font-size:.95rem}
+.howto .warn{margin:12px 0 4px;color:var(--deep);line-height:1.65;font-weight:800;font-size:.93rem}
+.use{margin:22px 0 0;padding:18px 22px 14px;border:2.5px dashed var(--ink);border-radius:24px;background:#fff;line-height:1.75;font-weight:600;color:#4A3833}
+.use h2{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+.use p{margin:0 0 6px}
 @media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
 </style></head><body><main>
 <a class="back" href="../">← 도구 모음으로 / All tools</a>
 <h1>자막뚝딱 CaptionSnap</h1><p class="sub">대본을 SRT·VTT 자막으로 나눕니다. 음성 인식은 하지 않습니다. / Split a script into SRT/VTT captions. No speech recognition.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
-<label for="script">대본 / Script</label><textarea id="script" data-field placeholder="여기에 대본을 붙여 넣으세요 / Paste your script"></textarea><label for="duration">전체 길이(초) / Duration (sec)</label><input id="duration" data-field type="number" value="30"><label for="maxChars">한 줄 최대 글자 수 (6~40) / Max chars per line</label><input id="maxChars" data-field type="number" value="18">
+<section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>대본 전체를 그대로 붙여 넣으세요. / Paste your full script as spoken.</li><li>영상 전체 길이와 한 줄 글자 수를 정하세요. / Set the total video length and characters per line.</li><li>만들기를 누르면 SRT와 VTT 자막이 나옵니다. / Press Generate to get SRT and VTT captions.</li></ol><p class="ex"><strong>예시 / Example</strong> “안녕하세요. 오늘은 제주를 봅니다!”와 30초 → 문장마다 시간 구간이 붙은 자막 / “Hello. Today we see Jeju!” plus 30 sec → captions with a time range per sentence</p><p class="warn">주의: 음성을 듣고 받아쓰지 않습니다. 시간은 문장 길이 비율로 나누니 편집 프로그램에서 확인하세요. / Note: It does not transcribe audio. Timing is split by sentence length, so check it in your editor.</p></section>
+<label for="script">대본 (말하는 내용 그대로) / Script (exactly what is spoken)</label><textarea id="script" data-field placeholder="여기에 대본을 붙여 넣으세요 / Paste your script"></textarea><label for="duration">영상 전체 길이(초) — 자막 시간을 나눌 기준 / Total video length (sec), used to split caption timing</label><input id="duration" data-field type="number" value="30"><label for="maxChars">한 줄 최대 글자 수 (6~40) — 길면 두 줄로 나눕니다 / Max characters per line (6-40), longer lines wrap</label><input id="maxChars" data-field type="number" value="18">
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+<section class="use"><h2>결과 활용법 / Using the result</h2><p>SRT 부분만 복사해 파일 이름을 .srt로 저장하세요. / Copy only the SRT part and save it with a .srt file name.</p><p>유튜브 스튜디오 자막 업로드나 편집 프로그램 자막 트랙에 넣으세요. / Upload it in YouTube Studio captions or your editor's caption track.</p><p>VTT는 웹 플레이어용입니다. 둘 중 필요한 하나만 쓰면 됩니다. / VTT is for web players. Use whichever one you need.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>결과를 복사해 ChatGPT·제미나이·클로드에 붙여 넣으세요. / Copy the result into ChatGPT, Gemini, or Claude.</p><p>프롬프트 예시: “이 자막을 자연스럽게 다듬어 줘. 시간 구간은 그대로 둬.” / Prompt example: “Polish these captions naturally. Keep the time ranges as they are.”</p></section>
 </main>
 <script>window.DOWNLOAD_NAME="captions.txt";</script>
 <script data-core>

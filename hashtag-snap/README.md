@@ -6,6 +6,44 @@ Builds core tags from your topic and adds discovery/niche tags, capped at platfo
 
 ## 사용법 / How to use
 
+1. 영상 주제를 적으세요.
+2. 키워드와 플랫폼(유튜브·인스타그램·틱톡)을 고르세요.
+3. 개수와 언어를 정하고 만들기를 누르세요.
+
+예시: “제주여행” 입력 → #제주여행 #카페 #노을 … 세트 복사
+
+주의: 주제와 키워드에서 만든 태그입니다. 실제 검색량은 보장하지 않습니다.
+
+### 결과 활용법
+
+- 추천 세트를 복사해 설명란 맨 아래에 붙이세요.
+- 유튜브는 제목 위에 첫 3개가 표시됩니다. 제목용 첫 3개를 확인하세요.
+- 인스타그램과 틱톡은 캡션 끝에 붙이면 됩니다.
+
+### 다른 AI와 함께 쓰기
+
+- 해시태그 세트를 복사해 다른 AI에 붙여 넣으세요.
+- 프롬프트 예시: “이 해시태그 중 조회수에 도움 될 10개만 골라 이유를 알려 줘.”
+
+1. Write your video topic.
+2. Add keywords and pick the platform.
+3. Set the count and language, then press Generate.
+
+Example: Enter “Jeju trip” → copy a set like #JejuTrip #Cafe #Sunset
+
+Note: Tags are built from your topic and keywords. Search volume is not guaranteed.
+
+### Using the result
+
+- Copy the recommended set to the bottom of your description.
+- YouTube shows the first 3 above the title, so check those three.
+- On Instagram and TikTok, paste them at the end of the caption.
+
+### Use with another AI
+
+- Copy the hashtag set into another AI.
+- Prompt example: “Pick 10 of these hashtags most likely to help views, with reasons.”
+
 `index.html`을 브라우저에서 열면 바로 사용할 수 있습니다. 인터넷 연결과 API 키가 필요 없습니다. 결과는 복사 버튼이나 .txt 다운로드로 가져가세요.
 
 Open `index.html` in a browser. No internet or API key needed. Copy the result or download it as .txt.
