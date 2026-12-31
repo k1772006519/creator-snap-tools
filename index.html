@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>크리에이터 도구 모음 · Creator Snap Tools</title>
-<meta name="description" content="무료 크리에이터 도구 7개. 자막, 썸네일 문구, 대본, 댓글 답글, 해시태그, 요약, 숏츠 구간 계획을 브라우저에서 바로. Free creator tools that run in your browser.">
+<meta name="description" content="무료 크리에이터 도구 10개. 풀팩, 업로드팩, 후킹 문구, 자막, 썸네일 문구, 대본, 댓글 답글, 해시태그, 요약, 숏츠 구간 계획을 브라우저에서 바로. Ten free creator tools that run in your browser.">
 <style>
   :root{
     --cream:#FFF8EC; --ink:#3D2C29; --muted:#66504A; --faint:#8A7168;
@@ -124,6 +124,8 @@
   .card:nth-child(5){--card:#DFF2FC; --deep:#1E7FB8}
   .card:nth-child(6){--card:#E2ECFF; --deep:#3D6FD1}
   .card:nth-child(7){--card:#FFE6DE; --deep:#D64A33}
+  .card:nth-child(8){--card:#E4F7DC; --deep:#3E8E2F}
+  .card:nth-child(9){--card:#FFF3D6; --deep:#B97E06}
   .card:nth-child(odd){transform:rotate(-.5deg)}
   .card:nth-child(even){transform:rotate(.5deg)}
   .card:hover{transform:translateY(-7px) rotate(0deg) scale(1.02); box-shadow:7px 13px 0 var(--ink)}
@@ -187,6 +189,78 @@
   .search input:focus-visible{outline:none}
 
 
+
+  /* hero card + category filter + category chips */
+  .hero-card{--card:#FFF0D2; --deep:#D64A33; z-index:1; margin-top:46px;
+    flex-direction:row; gap:30px; align-items:flex-start; padding:40px 38px 34px;
+    border-radius:34px; transform:rotate(-.4deg)}
+  .hero-card:hover{transform:translateY(-7px) rotate(0deg) scale(1.01)}
+  .hero-card .icon{width:92px; height:92px; flex:none; margin-bottom:0}
+  .hero-card .icon svg{width:44px; height:44px}
+  .hero-card h2{font-size:clamp(1.9rem,5vw,2.7rem)}
+  .hero-card p{font-size:1.05rem; max-width:640px}
+  .hero-card .go{margin-top:0; padding-top:20px; font-size:1.05rem}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px}
+  .hero-chips span{font-size:.86rem; font-weight:900; padding:6px 14px; background:#fff;
+    border:2.5px solid var(--ink); border-radius:999px; box-shadow:2.5px 2.5px 0 var(--ink)}
+  .hero-chips span:nth-child(odd){transform:rotate(-1.4deg)}
+  .hero-chips span:nth-child(even){transform:rotate(1.2deg)}
+  .filters{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:11px; margin:22px 0 0}
+  .filters button{font:inherit; font-weight:900; font-size:.94rem; cursor:pointer;
+    padding:10px 20px; border-radius:999px; border:2.5px solid var(--ink); background:#fff;
+    color:var(--ink); box-shadow:3px 3px 0 var(--ink);
+    transition:transform .4s var(--bounce), box-shadow .3s, background .25s, color .25s}
+  .filters button:nth-child(odd){transform:rotate(-.8deg)}
+  .filters button:nth-child(even){transform:rotate(.8deg)}
+  .filters button:hover{transform:translateY(-3px) rotate(0deg) scale(1.05); box-shadow:4px 6px 0 var(--ink)}
+  .filters button:active{transform:translateY(1px) scale(.96); box-shadow:1px 1px 0 var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--coral); color:#fff}
+  .cats{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .cats span{font-size:.74rem; font-weight:900; letter-spacing:-.01em; padding:3px 11px;
+    border:2px solid var(--ink); border-radius:999px; background:#fff}
+  .cats .cat-video{background:#FFE3DE}
+  .cats .cat-sns{background:#DDF0FC}
+  .cats .cat-writing{background:#E9E5FF}
+  .cats .cat-work{background:#D9F5E9}
+
+  /* shortcut gallery */
+  .share-line{display:inline-block; margin:0 0 4px; padding:9px 18px; background:#FFF0D2;
+    border:2.5px solid var(--ink); border-radius:999px; box-shadow:3px 3px 0 var(--ink);
+    font-weight:900; font-size:.94rem; transform:rotate(-.8deg)}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(292px,1fr)); gap:24px; margin:26px 0 38px}
+  .recipe{border:2.5px solid var(--ink); border-radius:26px; padding:26px 24px 22px;
+    box-shadow:4px 5px 0 var(--ink); display:flex; flex-direction:column;
+    transition:transform .45s var(--bounce), box-shadow .35s}
+  .recipe:nth-child(1){background:#FFF3D6; transform:rotate(-.5deg)}
+  .recipe:nth-child(2){background:#FFE4EE; transform:rotate(.5deg)}
+  .recipe:nth-child(3){background:#E9E5FF; transform:rotate(-.5deg)}
+  .recipe:nth-child(4){background:#DFF2FC; transform:rotate(.5deg)}
+  .recipe:nth-child(5){background:#DCF6EA; transform:rotate(-.5deg)}
+  .recipe:nth-child(6){background:#E2ECFF; transform:rotate(.5deg)}
+  .recipe:hover{transform:translateY(-5px) rotate(0deg); box-shadow:6px 10px 0 var(--ink)}
+  .recipe h3{margin:0 0 6px; font-size:1.22rem; font-weight:900; letter-spacing:-.02em}
+  .recipe h3 .en{color:var(--faint); font-size:.78rem; font-weight:800; margin-left:6px}
+  .recipe .desc{margin:0; color:#5C4741; font-weight:600; line-height:1.6; font-size:.95rem}
+  .recipe .cats{margin-top:13px}
+  .recipe .say{display:inline-block; align-self:flex-start; margin-top:16px; background:#fff;
+    border:2.5px solid var(--ink); border-radius:999px; padding:8px 17px; font-weight:900;
+    font-size:.95rem; box-shadow:2.5px 2.5px 0 var(--ink); transform:rotate(-1.4deg)}
+  .recipe .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; align-items:center}
+  .recipe .copy-btn{padding:11px 19px; font-size:.92rem}
+  .recipe .open-link{display:inline-block; padding:11px 18px; border-radius:999px; background:#fff;
+    border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); color:var(--ink);
+    font-weight:900; font-size:.92rem; text-decoration:none;
+    transition:transform .4s var(--bounce), box-shadow .3s}
+  .recipe .open-link:hover{transform:translateY(-3px) rotate(-1deg); box-shadow:4px 6px 0 var(--ink); color:var(--coral-deep)}
+  .recipe h4{margin:20px 0 8px; font-size:.98rem; font-weight:900}
+  .recipe ol{margin:0; padding-left:1.35em; line-height:1.72; font-weight:600; color:#4A3833; font-size:.93rem}
+  .builder-title{margin:6px 0 16px; font-size:1.35rem; font-weight:900; letter-spacing:-.02em}
+  @media (max-width:560px){
+    .hero-card{flex-direction:column; gap:18px; padding:30px 24px 26px}
+    .hero-card .icon{width:70px; height:70px}
+    .hero-card .icon svg{width:34px; height:34px}
+  }
+
   /* shortcut connect section */
   .shortcut{position:relative; z-index:1; margin-top:64px; background:#fff;
     border:2.5px solid var(--ink); border-radius:32px; box-shadow:6px 7px 0 var(--ink);
@@ -205,8 +279,9 @@
     outline:none; box-shadow:3px 3px 0 var(--ink); transition:box-shadow .3s, transform .35s var(--bounce)}
   .builder select:focus,.builder input[type="text"]:focus{box-shadow:4px 5px 0 var(--coral); transform:translateY(-2px)}
   .builder .out{grid-column:1/-1; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-  .builder .out input{flex:1 1 300px; padding:14px 18px; border-radius:999px; border:2.5px dashed var(--faint);
-    background:#fff; color:var(--muted); font:inherit; font-size:.9rem; font-weight:700; outline:none}
+  .builder .out input{flex:1 1 220px; min-width:0; padding:14px 18px; border-radius:999px; border:2.5px dashed var(--faint);
+    background:#fff; color:var(--muted); font:inherit; font-size:1rem; font-weight:700; outline:none}
+  .builder .preview{grid-column:1/-1; min-height:1.4em; margin:0; color:var(--muted); font-weight:700; font-size:.9rem; line-height:1.55; word-break:break-all}
   .builder .status{grid-column:1/-1; min-height:1.4em; margin:0; color:var(--coral-deep); font-weight:800; font-size:.92rem}
   .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:22px; margin-top:28px}
   .step-card{border:2.5px solid var(--ink); border-radius:24px; padding:24px 24px 20px;
@@ -257,14 +332,14 @@
 <main>
   <header>
     <div class="toprow rise">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-ko="무료 크리에이터 도구 7개" data-en="7 free creator tools">무료 크리에이터 도구 7개</span></span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-ko="무료 크리에이터 도구 10개" data-en="10 free creator tools">무료 크리에이터 도구 10개</span></span>
       <div class="lang-toggle" role="group" aria-label="언어 선택 / Language">
         <button type="button" id="langKo" aria-pressed="true">한국어</button>
         <button type="button" id="langEn" aria-pressed="false">English</button>
       </div>
     </div>
     <h1 class="rise" style="animation-delay:.08s" data-ko='영상 만들 때 필요한 것,<br><span class="grad">여기서 뚝딱.</span>' data-en='Everything your video needs,<br><span class="grad">done in a snap.</span>'>영상 만들 때 필요한 것,<br><span class="grad">여기서 뚝딱.</span></h1>
-    <p class="lead rise" style="animation-delay:.16s" data-ko="자막부터 해시태그까지, 설치도 회원가입도 없이 브라우저에서 바로 씁니다." data-en="From captions to hashtags — seven free tools that run right in your browser. No install, no sign-up.">자막부터 해시태그까지, 설치도 회원가입도 없이 브라우저에서 바로 씁니다.</p>
+    <p class="lead rise" style="animation-delay:.16s" data-ko="풀팩뚝딱 하나로 시작부터 업로드까지. 도구 10개를 설치도 회원가입도 없이 브라우저에서 바로 씁니다. 영상 분야를 중심으로 SNS·글쓰기까지 넓혀 가는 중입니다." data-en="Start with FullPackSnap, from first idea to upload — ten free tools in your browser. No install, no sign-up. Video first, now expanding into SNS and writing.">풀팩뚝딱 하나로 시작부터 업로드까지. 도구 10개를 설치도 회원가입도 없이 브라우저에서 바로 씁니다. 영상 분야를 중심으로 SNS·글쓰기까지 넓혀 가는 중입니다.</p>
     <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
       <path d="M60 14l4.5 11L76 29l-11.5 4L60 44l-4.5-11L44 29l11.5-4Z" fill="#FFC53D" stroke="#3D2C29" stroke-width="3" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="34" fill="#fff" stroke="#3D2C29" stroke-width="3.5"/>
@@ -282,10 +357,29 @@
     </ul>
   </header>
 
+  <a class="card hero-card" href="full-pack/" data-cats="video"
+     data-search="풀팩뚝딱 풀팩 fullpacksnap full pack 대표 제목 썸네일 대본 설명란 해시태그 한번에 영상 video">
+    <span class="tag" data-ko="대표 도구" data-en="Featured">대표 도구</span>
+    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/><path d="M5 16l.7 1.8L7.5 18.5l-1.8.7L5 21l-.7-1.8L2.5 18.5l1.8-.7Z"/></svg></span>
+    <div>
+      <h2 data-ko='풀팩뚝딱<span class="en">FullPackSnap</span>' data-en="FullPackSnap">풀팩뚝딱<span class="en">FullPackSnap</span></h2>
+      <p data-ko="주제 하나만 넣으면 제목·썸네일 문구·대본 구조·설명란·해시태그까지 한 번에 만듭니다. 어디서 시작할지 모르겠다면 여기서 시작하세요." data-en="One topic in, and you get titles, thumbnail phrases, a script outline, a description, and hashtags in one go. Not sure where to start? Start here.">주제 하나만 넣으면 제목·썸네일 문구·대본 구조·설명란·해시태그까지 한 번에 만듭니다. 어디서 시작할지 모르겠다면 여기서 시작하세요.</p>
+      <span class="hero-chips">
+        <span data-ko="제목 후보" data-en="Title ideas">제목 후보</span>
+        <span data-ko="썸네일 문구" data-en="Thumbnail phrases">썸네일 문구</span>
+        <span data-ko="대본 구조" data-en="Script outline">대본 구조</span>
+        <span data-ko="설명란" data-en="Description">설명란</span>
+        <span data-ko="해시태그" data-en="Hashtags">해시태그</span>
+      </span>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+      <span class="go"><span data-ko="풀팩 만들어 보기" data-en="Make a full pack">풀팩 만들어 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
   <div class="toolbar rise" style="animation-delay:.32s">
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="도구 검색 — 예: 자막, 해시태그, thumbnail" aria-label="도구 검색 / Search tools" data-ko-ph="도구 검색 — 예: 자막, 해시태그, thumbnail" data-en-ph="Search tools — e.g. caption, hashtag, 자막" autocomplete="off">
+      <input id="search" type="search" placeholder="도구 검색 — 예: 풀팩, 후킹, 자막, thumbnail" aria-label="도구 검색 / Search tools" data-ko-ph="도구 검색 — 예: 풀팩, 후킹, 자막, thumbnail" data-en-ph="Search tools — e.g. full pack, hook, caption, 자막" autocomplete="off">
       <button class="clear" id="clearSearch" type="button" aria-label="검색 지우기 / Clear search">✕</button>
     </div>
     <button class="copy-btn" id="copyLink" type="button">
@@ -293,78 +387,252 @@
       <span data-ko="이 페이지 링크 복사" data-en="Copy link to this page">이 페이지 링크 복사</span>
     </button>
   </div>
+
+  <div class="filters" id="filters" role="group" aria-label="분야별 보기 / Filter by category">
+    <button type="button" data-cat-filter="all" aria-pressed="true"><span data-ko="전체 10" data-en="All 10">전체 10</span></button>
+    <button type="button" data-cat-filter="video" aria-pressed="false"><span data-ko="영상 10" data-en="Video 10">영상 10</span></button>
+    <button type="button" data-cat-filter="sns" aria-pressed="false"><span data-ko="SNS 2" data-en="SNS 2">SNS 2</span></button>
+    <button type="button" data-cat-filter="writing" aria-pressed="false"><span data-ko="글쓰기 1" data-en="Writing 1">글쓰기 1</span></button>
+    <button type="button" data-cat-filter="work" aria-pressed="false"><span data-ko="업무 · 곧" data-en="Work · soon">업무 · 곧</span></button>
+  </div>
   <p class="count" id="count" role="status"></p>
 
   <section class="grid" id="grid" aria-label="도구 목록 / Tools">
-    <a class="card" href="caption-snap/" data-search="자막뚝딱 captionsnap 자막 srt vtt 대본 caption subtitle script"
+    <a class="card" href="upload-pack/" data-cats="video" data-search="업로드팩뚝딱 업로드팩 uploadpacksnap upload pack 제목 설명란 해시태그 고정댓글 업로드 준비 영상 video"
+       style="animation-delay:.36s">
+      <span class="tag" data-ko="업로드" data-en="Upload">업로드</span>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+      <h2 data-ko='업로드팩뚝딱<span class="en">UploadPackSnap</span>' data-en="UploadPackSnap">업로드팩뚝딱<span class="en">UploadPackSnap</span></h2>
+      <p data-ko="다 만든 영상에 붙일 제목·설명란·해시태그·고정댓글을 한 번에 준비합니다." data-en="Title, description, hashtags, and a pinned comment for your finished video — ready in one go.">다 만든 영상에 붙일 제목·설명란·해시태그·고정댓글을 한 번에 준비합니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+      <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card" href="hook-snap/" data-cats="video" data-search="후킹뚝딱 후킹 hooksnap hook 첫 3초 오프닝 문구 hook phrase opening 영상 video"
+       style="animation-delay:.42s">
+      <span class="tag" data-ko="후킹" data-en="Hooks">후킹</span>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>
+      <h2 data-ko='후킹뚝딱<span class="en">HookSnap</span>' data-en="HookSnap">후킹뚝딱<span class="en">HookSnap</span></h2>
+      <p data-ko="첫 3초에 시청자를 붙잡을 후킹 문구 후보를 원하는 개수만큼 뽑습니다." data-en="Hook lines for the first three seconds, as many candidates as you ask for.">첫 3초에 시청자를 붙잡을 후킹 문구 후보를 원하는 개수만큼 뽑습니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+      <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card" href="caption-snap/" data-cats="video" data-search="자막뚝딱 captionsnap 자막 srt vtt 대본 caption subtitle script"
        style="--accent:#fbbf24;--edge:rgba(251,191,36,.5);--chip:rgba(251,191,36,.13);--glow:rgba(251,191,36,.2);animation-delay:.36s">
       <span class="tag" data-ko="자막" data-en="Captions">자막</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h6M7 15.5h10M16 12h1.5"/></svg></span>
       <h2 data-ko='자막뚝딱<span class="en">CaptionSnap</span>' data-en="CaptionSnap">자막뚝딱<span class="en">CaptionSnap</span></h2>
       <p data-ko="대본과 영상 길이를 넣으면 SRT·VTT 자막 파일을 만듭니다. 음성 인식은 아닙니다." data-en="Script plus video length becomes SRT and VTT caption files. Not speech recognition.">대본과 영상 길이를 넣으면 SRT·VTT 자막 파일을 만듭니다. 음성 인식은 아닙니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="thumbnail-snap/" data-search="썸네일뚝딱 thumbnailsnap 썸네일 문구 제목 thumbnail title phrase"
+    <a class="card" href="thumbnail-snap/" data-cats="video" data-search="썸네일뚝딱 thumbnailsnap 썸네일 문구 제목 thumbnail title phrase"
        style="--accent:#f472b6;--edge:rgba(244,114,182,.5);--chip:rgba(244,114,182,.13);--glow:rgba(244,114,182,.2);animation-delay:.44s">
       <span class="tag" data-ko="썸네일" data-en="Thumbnail">썸네일</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>
       <h2 data-ko='썸네일뚝딱<span class="en">ThumbnailSnap</span>' data-en="ThumbnailSnap">썸네일뚝딱<span class="en">ThumbnailSnap</span></h2>
       <p data-ko="주제와 키워드로 썸네일에 넣을 문구 후보를 뽑습니다. 이미지는 만들지 않습니다." data-en="Thumbnail text ideas from your topic and keywords. No image is made.">주제와 키워드로 썸네일에 넣을 문구 후보를 뽑습니다. 이미지는 만들지 않습니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="script-snap/" data-search="대본뚝딱 scriptsnap 대본 구조 구간 script structure outline"
+    <a class="card" href="script-snap/" data-cats="video" data-search="대본뚝딱 scriptsnap 대본 구조 구간 script structure outline"
        style="--accent:#a78bfa;--edge:rgba(167,139,250,.5);--chip:rgba(167,139,250,.14);--glow:rgba(139,92,246,.22);animation-delay:.52s">
       <span class="tag" data-ko="대본" data-en="Script">대본</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg></span>
       <h2 data-ko='대본뚝딱<span class="en">ScriptSnap</span>' data-en="ScriptSnap">대본뚝딱<span class="en">ScriptSnap</span></h2>
       <p data-ko="주제와 목표 길이로 시간 구간별 대본 뼈대를 만듭니다." data-en="A timed script outline from your topic and target length.">주제와 목표 길이로 시간 구간별 대본 뼈대를 만듭니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="comment-snap/" data-search="댓글뚝딱 commentsnap 댓글 답글 comment reply"
+    <a class="card" href="comment-snap/" data-cats="video sns" data-search="댓글뚝딱 commentsnap 댓글 답글 comment reply"
        style="--accent:#34d399;--edge:rgba(52,211,153,.5);--chip:rgba(52,211,153,.13);--glow:rgba(52,211,153,.2);animation-delay:.6s">
       <span class="tag" data-ko="댓글" data-en="Comments">댓글</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg></span>
       <h2 data-ko='댓글뚝딱<span class="en">CommentSnap</span>' data-en="CommentSnap">댓글뚝딱<span class="en">CommentSnap</span></h2>
       <p data-ko="댓글과 목적(감사·질문·차분한 대응)에 맞는 답글 후보를 만듭니다." data-en="Reply ideas matched to the comment and your purpose.">댓글과 목적(감사·질문·차분한 대응)에 맞는 답글 후보를 만듭니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span><span class="cat-sns" data-ko="SNS" data-en="SNS">SNS</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="hashtag-snap/" data-search="해시태그뚝딱 hashtagsnap 해시태그 태그 hashtag tag instagram tiktok"
+    <a class="card" href="hashtag-snap/" data-cats="video sns" data-search="해시태그뚝딱 hashtagsnap 해시태그 태그 hashtag tag instagram tiktok"
        style="--accent:#22d3ee;--edge:rgba(34,211,238,.5);--chip:rgba(34,211,238,.13);--glow:rgba(34,211,238,.2);animation-delay:.68s">
       <span class="tag" data-ko="해시태그" data-en="Hashtags">해시태그</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg></span>
       <h2 data-ko='해시태그뚝딱<span class="en">HashtagSnap</span>' data-en="HashtagSnap">해시태그뚝딱<span class="en">HashtagSnap</span></h2>
       <p data-ko="주제로 유튜브·인스타그램·틱톡용 해시태그 세트를 만듭니다." data-en="Hashtag sets for YouTube, Instagram, and TikTok from your topic.">주제로 유튜브·인스타그램·틱톡용 해시태그 세트를 만듭니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span><span class="cat-sns" data-ko="SNS" data-en="SNS">SNS</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="summary-snap/" data-search="요약뚝딱 summarysnap 요약 챕터 설명란 summary chapter description"
+    <a class="card" href="summary-snap/" data-cats="video writing" data-search="요약뚝딱 summarysnap 요약 챕터 설명란 summary chapter description"
        style="--accent:#60a5fa;--edge:rgba(96,165,250,.5);--chip:rgba(96,165,250,.13);--glow:rgba(96,165,250,.2);animation-delay:.76s">
       <span class="tag" data-ko="요약" data-en="Summary">요약</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h10M4 16h13"/><circle cx="19" cy="16" r="2.4"/></svg></span>
       <h2 data-ko='요약뚝딱<span class="en">SummarySnap</span>' data-en="SummarySnap">요약뚝딱<span class="en">SummarySnap</span></h2>
       <p data-ko="대본 원문을 요약·핵심 포인트·챕터로 정리합니다. 챕터는 원문 시간만 씁니다." data-en="Summary, key points, and chapters from your source text and its timestamps.">대본 원문을 요약·핵심 포인트·챕터로 정리합니다. 챕터는 원문 시간만 씁니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span><span class="cat-writing" data-ko="글쓰기" data-en="Writing">글쓰기</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="card" href="shorts-planner/" data-search="숏츠 양산기 shorts planner 유튜브 링크 구간 계획 shorts youtube segment plan"
+    <a class="card" href="shorts-planner/" data-cats="video" data-search="숏츠 양산기 shorts planner 유튜브 링크 구간 계획 shorts youtube segment plan"
        style="--accent:#fb7185;--edge:rgba(251,113,133,.5);--chip:rgba(251,113,133,.13);--glow:rgba(251,113,133,.2);animation-delay:.84s">
       <span class="tag" data-ko="숏츠" data-en="Shorts">숏츠</span>
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg></span>
       <h2 data-ko='숏츠 양산기<span class="en">Shorts Planner</span>' data-en="Shorts Planner">숏츠 양산기<span class="en">Shorts Planner</span></h2>
       <p data-ko="유튜브 링크와 반응 타임스탬프로 숏츠 구간 계획을 만듭니다. 편집은 직접 합니다." data-en="Shorts segment plans from a YouTube link and reaction timestamps. You edit the video.">유튜브 링크와 반응 타임스탬프로 숏츠 구간 계획을 만듭니다. 편집은 직접 합니다.</p>
+      <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
       <span class="go"><span data-ko="써 보기" data-en="Try it">써 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </section>
   <div class="empty" id="empty">
-    <p data-ko="<b>찾는 도구가 없어요.</b><br>다른 말로 검색해 보세요. 예: 자막, 댓글, hashtag" data-en="<b>No tool matches that.</b><br>Try another word — e.g. caption, comment, 자막"><b>찾는 도구가 없어요.</b><br>다른 말로 검색해 보세요. 예: 자막, 댓글, hashtag</p>
+    <p data-ko="<b>보이는 도구가 없어요.</b><br>분야를 바꾸거나 다른 말로 검색해 보세요. 예: 풀팩, 자막, hashtag" data-en="<b>No tool to show here.</b><br>Switch category or try another word — e.g. full pack, caption, 자막"><b>보이는 도구가 없어요.</b><br>분야를 바꾸거나 다른 말로 검색해 보세요. 예: 풀팩, 자막, hashtag</p>
   </div>
 
-  <section class="shortcut" id="shortcut">
-    <h2 data-ko='단축어로 <span class="grad">연결하기</span>' data-en='Connect a <span class="grad">shortcut</span>'>단축어로 <span class="grad">연결하기</span></h2>
-    <p class="sub" data-ko="말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 아래에서 링크를 만들어 단축어에 넣어 보세요." data-en="Open a tool with one phrase — tell Siri or Bixby, and the tool opens with your topic and the result ready. Build a link below and drop it into a shortcut.">말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 아래에서 링크를 만들어 단축어에 넣어 보세요.</p>
+  <section class="shortcut" id="shortcut" aria-label="단축어 갤러리 / Shortcut gallery">
+    <h2 data-ko='단축어 <span class="grad">갤러리</span>' data-en='Shortcut <span class="grad">gallery</span>'>단축어 <span class="grad">갤러리</span></h2>
+    <p class="sub" data-ko="말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 대표 레시피 6개를 골라 연결 링크를 복사해 단축어에 넣어 보세요." data-en="Open a tool with one phrase — tell Siri or Bixby, and the tool opens with your topic and the result ready. Pick one of six featured recipes, copy its connect link, and drop it into a shortcut.">말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 대표 레시피 6개를 골라 연결 링크를 복사해 단축어에 넣어 보세요.</p>
+    <p><span class="share-line" data-ko="만든 단축어를 공유해 주시면 갤러리에 올려 드립니다." data-en="Share a shortcut you made and we will feature it in this gallery.">만든 단축어를 공유해 주시면 갤러리에 올려 드립니다.</span></p>
+
+    <div class="gallery">
+      <article class="recipe">
+        <h3 data-ko='풀팩뚝딱<span class="en">FullPackSnap</span>' data-en="FullPackSnap">풀팩뚝딱<span class="en">FullPackSnap</span></h3>
+        <p class="desc" data-ko="주제 하나 말하면 제목부터 해시태그까지 한 번에 나옵니다." data-en="Say one topic and get everything from titles to hashtags.">주제 하나 말하면 제목부터 해시태그까지 한 번에 나옵니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+        <span class="say" data-ko="&quot;시리야, 풀팩 만들어 줘&quot;" data-en="&quot;Hey Siri, make a full pack&quot;">"시리야, 풀팩 만들어 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="full-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&duration=60"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="full-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&duration=60"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;어떤 주제예요?&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;What topic?&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "어떤 주제예요?"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after topic= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;풀팩 만들어 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;make a full pack&quot;.">단축어 이름을 "풀팩 만들어 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;풀팩 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open the full pack&quot;.">명령 문구를 "풀팩 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+      <article class="recipe">
+        <h3 data-ko='업로드팩뚝딱<span class="en">UploadPackSnap</span>' data-en="UploadPackSnap">업로드팩뚝딱<span class="en">UploadPackSnap</span></h3>
+        <p class="desc" data-ko="제목·설명란·해시태그·고정댓글, 업로드 준비를 한 번에 끝냅니다." data-en="Title, description, hashtags, and a pinned comment — upload-ready in one go.">제목·설명란·해시태그·고정댓글, 업로드 준비를 한 번에 끝냅니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+        <span class="say" data-ko="&quot;시리야, 업로드팩 만들어 줘&quot;" data-en="&quot;Hey Siri, make an upload pack&quot;">"시리야, 업로드팩 만들어 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="upload-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="upload-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;어떤 주제예요?&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;What topic?&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "어떤 주제예요?"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after topic= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;업로드팩 만들어 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;make an upload pack&quot;.">단축어 이름을 "업로드팩 만들어 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;업로드팩 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open the upload pack&quot;.">명령 문구를 "업로드팩 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+      <article class="recipe">
+        <h3 data-ko='후킹뚝딱<span class="en">HookSnap</span>' data-en="HookSnap">후킹뚝딱<span class="en">HookSnap</span></h3>
+        <p class="desc" data-ko="첫 3초 후킹 문구 후보를 말 한마디로 뽑습니다." data-en="Hook lines for the first three seconds, with one phrase.">첫 3초 후킹 문구 후보를 말 한마디로 뽑습니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+        <span class="say" data-ko="&quot;시리야, 후킹 문구 만들어 줘&quot;" data-en="&quot;Hey Siri, make hook lines&quot;">"시리야, 후킹 문구 만들어 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="hook-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=10"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="hook-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=10"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;어떤 주제예요?&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;What topic?&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "어떤 주제예요?"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after topic= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;후킹 문구 만들어 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;make hook lines&quot;.">단축어 이름을 "후킹 문구 만들어 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;후킹 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open hooks&quot;.">명령 문구를 "후킹 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+      <article class="recipe">
+        <h3 data-ko='해시태그뚝딱<span class="en">HashtagSnap</span>' data-en="HashtagSnap">해시태그뚝딱<span class="en">HashtagSnap</span></h3>
+        <p class="desc" data-ko="주제를 말하면 플랫폼별 해시태그 세트가 바로 나옵니다." data-en="Say a topic and get a platform-ready hashtag set.">주제를 말하면 플랫폼별 해시태그 세트가 바로 나옵니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span><span class="cat-sns" data-ko="SNS" data-en="SNS">SNS</span></span>
+        <span class="say" data-ko="&quot;시리야, 해시태그 만들어 줘&quot;" data-en="&quot;Hey Siri, make hashtags&quot;">"시리야, 해시태그 만들어 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="hashtag-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=15"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="hashtag-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=15"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;어떤 주제예요?&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;What topic?&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "어떤 주제예요?"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after topic= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 topic= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;해시태그 만들어 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;make hashtags&quot;.">단축어 이름을 "해시태그 만들어 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;해시태그 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open hashtags&quot;.">명령 문구를 "해시태그 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+      <article class="recipe">
+        <h3 data-ko='자막뚝딱<span class="en">CaptionSnap</span>' data-en="CaptionSnap">자막뚝딱<span class="en">CaptionSnap</span></h3>
+        <p class="desc" data-ko="대본을 말하면 SRT·VTT 자막 파일을 만들 수 있게 열립니다." data-en="Say your script and it opens ready to make SRT/VTT caption files.">대본을 말하면 SRT·VTT 자막 파일을 만들 수 있게 열립니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span></span>
+        <span class="say" data-ko="&quot;시리야, 자막 만들어 줘&quot;" data-en="&quot;Hey Siri, make captions&quot;">"시리야, 자막 만들어 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="caption-snap/?script=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.+%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EB%B0%94%EB%8B%A4%EB%A5%BC+%EB%B4%85%EB%8B%88%EB%8B%A4%21&duration=30"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="caption-snap/?script=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.+%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EB%B0%94%EB%8B%A4%EB%A5%BC+%EB%B4%85%EB%8B%88%EB%8B%A4%21&duration=30"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;대본을 말해 주세요&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;Say your script&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "대본을 말해 주세요"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 script= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after script= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 script= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;자막 만들어 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;make captions&quot;.">단축어 이름을 "자막 만들어 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;자막 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open captions&quot;.">명령 문구를 "자막 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+      <article class="recipe">
+        <h3 data-ko='요약뚝딱<span class="en">SummarySnap</span>' data-en="SummarySnap">요약뚝딱<span class="en">SummarySnap</span></h3>
+        <p class="desc" data-ko="긴 글을 말하면 요약·핵심 포인트·챕터로 정리해 줍니다." data-en="Say a long text and get a summary, key points, and chapters.">긴 글을 말하면 요약·핵심 포인트·챕터로 정리해 줍니다.</p>
+        <span class="cats"><span class="cat-video" data-ko="영상" data-en="Video">영상</span><span class="cat-writing" data-ko="글쓰기" data-en="Writing">글쓰기</span></span>
+        <span class="say" data-ko="&quot;시리야, 요약해 줘&quot;" data-en="&quot;Hey Siri, summarize this&quot;">"시리야, 요약해 줘"</span>
+        <div class="actions">
+          <button class="copy-btn recipe-copy" type="button" data-url="summary-snap/?text=00%3A00+%EC%8B%9C%EC%9E%91%0A%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EC%97%AC%ED%96%89%EC%9D%84+%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4.+%EB%B0%94%EB%8B%A4%EC%99%80+%EC%B9%B4%ED%8E%98%EB%A5%BC+%EB%91%98%EB%9F%AC%EB%B4%85%EB%8B%88%EB%8B%A4.%0A01%3A30+%EB%85%B8%EC%9D%84%0A%EB%85%B8%EC%9D%84%EC%9D%B4+%EC%A0%95%EB%A7%90+%EC%95%84%EB%A6%84%EB%8B%B5%EC%8A%B5%EB%8B%88%EB%8B%A4.+%EC%B9%B4%ED%8E%98%EC%97%90%EC%84%9C+%EC%BB%A4%ED%94%BC%EB%A5%BC+%EB%A7%88%EC%8B%AD%EB%8B%88%EB%8B%A4.&points=3&chapters=1"><span data-ko="연결 링크 복사" data-en="Copy connect link">연결 링크 복사</span></button>
+          <a class="open-link" href="summary-snap/?text=00%3A00+%EC%8B%9C%EC%9E%91%0A%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EC%97%AC%ED%96%89%EC%9D%84+%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4.+%EB%B0%94%EB%8B%A4%EC%99%80+%EC%B9%B4%ED%8E%98%EB%A5%BC+%EB%91%98%EB%9F%AC%EB%B4%85%EB%8B%88%EB%8B%A4.%0A01%3A30+%EB%85%B8%EC%9D%84%0A%EB%85%B8%EC%9D%84%EC%9D%B4+%EC%A0%95%EB%A7%90+%EC%95%84%EB%A6%84%EB%8B%B5%EC%8A%B5%EB%8B%88%EB%8B%A4.+%EC%B9%B4%ED%8E%98%EC%97%90%EC%84%9C+%EC%BB%A4%ED%94%BC%EB%A5%BC+%EB%A7%88%EC%8B%AD%EB%8B%88%EB%8B%A4.&points=3&chapters=1"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+        </div>
+        <h4 data-ko="시리 단축어 3단계" data-en="Siri Shortcut in 3 steps">시리 단축어 3단계</h4>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot;을 넣으세요. 질문은 &quot;요약할 글을 말해 주세요&quot;로 적으세요." data-en="In the Shortcuts app, create a shortcut and add &quot;Ask for Input&quot;. Set the prompt to &quot;Say the text to summarize&quot;.">단축어 앱에서 새 단축어를 만들고 "입력 요청"을 넣으세요. 질문은 "요약할 글을 말해 주세요"로 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot;에 연결 링크를 붙여 넣고 text= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add &quot;Open URL&quot;, paste the connect link, and replace just the value after text= with the shortcut variable (Provided Input).">"URL 열기"에 연결 링크를 붙여 넣고 text= 뒤 값만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 &quot;요약해 줘&quot;로 저장하세요." data-en="Name the shortcut &quot;summarize this&quot;.">단축어 이름을 "요약해 줘"로 저장하세요.</li>
+        </ol>
+        <h4 data-ko="빅스비 단축 명령" data-en="Bixby quick command">빅스비 단축 명령</h4>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="링크 열기 동작에 연결 링크를 등록하세요." data-en="Set the action to open the connect link in the browser.">링크 열기 동작에 연결 링크를 등록하세요.</li>
+          <li data-ko="명령 문구를 &quot;요약 열어 줘&quot;로 저장하세요." data-en="Save the command phrase as &quot;open summary&quot;.">명령 문구를 "요약 열어 줘"로 저장하세요.</li>
+        </ol>
+      </article>
+    </div>
+
+    <h3 class="builder-title" data-ko="내 링크 직접 만들기" data-en="Build your own link">내 링크 직접 만들기</h3>
 
     <div class="builder">
       <div>
         <label for="scTool" data-ko="도구 고르기" data-en="Pick a tool">도구 고르기</label>
         <select id="scTool">
+          <option value="full-pack" data-field="topic" data-ko="풀팩뚝딱" data-en="FullPackSnap">풀팩뚝딱</option>
+          <option value="upload-pack" data-field="topic" data-ko="업로드팩뚝딱" data-en="UploadPackSnap">업로드팩뚝딱</option>
+          <option value="hook-snap" data-field="topic" data-ko="후킹뚝딱" data-en="HookSnap">후킹뚝딱</option>
           <option value="hashtag-snap" data-field="topic" data-ko="해시태그뚝딱" data-en="HashtagSnap">해시태그뚝딱</option>
           <option value="caption-snap" data-field="script" data-ko="자막뚝딱" data-en="CaptionSnap">자막뚝딱</option>
           <option value="thumbnail-snap" data-field="topic" data-ko="썸네일뚝딱" data-en="ThumbnailSnap">썸네일뚝딱</option>
@@ -384,6 +652,7 @@
         <button class="copy-btn" id="scCopy" type="button"><span data-ko="링크 복사" data-en="Copy link">링크 복사</span></button>
         <a class="copy-btn" id="scOpen" href="#" target="_blank" rel="noopener" style="text-decoration:none"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
       </div>
+      <p class="preview" id="scPreview" aria-live="polite"></p>
       <p class="status" id="scStatus" role="status" aria-live="polite"></p>
     </div>
 
@@ -411,13 +680,16 @@
     <div class="examples">
       <h3 data-ko="예시 링크 — 눌러서 바로 결과 보기" data-en="Example links — tap to see a result">예시 링크 — 눌러서 바로 결과 보기</h3>
       <ul>
+      <li><a href="full-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&duration=60"><span data-ko="풀팩뚝딱 예시" data-en="FullPackSnap example">풀팩뚝딱 예시</span></a></li>
+      <li><a href="upload-pack/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko"><span data-ko="업로드팩뚝딱 예시" data-en="UploadPackSnap example">업로드팩뚝딱 예시</span></a></li>
+      <li><a href="hook-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=10"><span data-ko="후킹뚝딱 예시" data-en="HookSnap example">후킹뚝딱 예시</span></a></li>
       <li><a href="caption-snap/?script=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.+%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EB%B0%94%EB%8B%A4%EB%A5%BC+%EB%B4%85%EB%8B%88%EB%8B%A4%21&duration=30"><span data-ko="자막뚝딱 예시" data-en="CaptionSnap example">자막뚝딱 예시</span></a></li>
       <li><a href="thumbnail-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4"><span data-ko="썸네일뚝딱 예시" data-en="ThumbnailSnap example">썸네일뚝딱 예시</span></a></li>
       <li><a href="script-snap/?topic=%EC%9E%90%EC%B7%A8%EC%83%9D+%EB%83%89%EC%9E%A5%EA%B3%A0+%EC%A0%95%EB%A6%AC&duration=30"><span data-ko="대본뚝딱 예시" data-en="ScriptSnap example">대본뚝딱 예시</span></a></li>
       <li><a href="comment-snap/?comment=%EC%98%81%EC%83%81+%EB%84%88%EB%AC%B4+%EC%A2%8B%EC%95%84%EC%9A%94%21"><span data-ko="댓글뚝딱 예시" data-en="CommentSnap example">댓글뚝딱 예시</span></a></li>
-      <li><a href="hashtag-snap/?topic=%EC%A0%9C%EC%A3%BC%EC%97%AC%ED%96%89&platform=youtube&language=ko&count=15"><span data-ko="해시태그뚝딱 예시" data-en="HashtagSnap example">해시태그뚝딱 예시</span></a></li>
-      <li><a href="summary-snap/?text=00%3A00+%EC%8B%9C%EC%9E%91%0A%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EC%97%AC%ED%96%89%EC%9D%84+%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4.+%EB%B0%94%EB%8B%A4%EC%99%80+%EC%B9%B4%ED%8E%98%EB%A5%BC+%EB%91%98%EB%9F%AC%EB%B4%85%EB%8B%88%EB%8B%A4."><span data-ko="요약뚝딱 예시" data-en="SummarySnap example">요약뚝딱 예시</span></a></li>
-      <li><a href="shorts-planner/?topic=%EB%A6%AC%EC%8A%A4%EB%B3%B8+%EB%85%B8%EC%9D%84+%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C"><span data-ko="숏츠 양산기 예시 (링크 입력)" data-en="Shorts Planner example (add a link)">숏츠 양산기 예시 (링크 입력)</span></a></li>
+      <li><a href="hashtag-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4&keywords=%EB%85%B8%EC%9D%84%2C+%EB%B0%94%EB%8B%A4&platform=youtube&language=ko&count=15"><span data-ko="해시태그뚝딱 예시" data-en="HashtagSnap example">해시태그뚝딱 예시</span></a></li>
+      <li><a href="summary-snap/?text=00%3A00+%EC%8B%9C%EC%9E%91%0A%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EC%97%AC%ED%96%89%EC%9D%84+%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4.+%EB%B0%94%EB%8B%A4%EC%99%80+%EC%B9%B4%ED%8E%98%EB%A5%BC+%EB%91%98%EB%9F%AC%EB%B4%85%EB%8B%88%EB%8B%A4.%0A01%3A30+%EB%85%B8%EC%9D%84%0A%EB%85%B8%EC%9D%84%EC%9D%B4+%EC%A0%95%EB%A7%90+%EC%95%84%EB%A6%84%EB%8B%B5%EC%8A%B5%EB%8B%88%EB%8B%A4.+%EC%B9%B4%ED%8E%98%EC%97%90%EC%84%9C+%EC%BB%A4%ED%94%BC%EB%A5%BC+%EB%A7%88%EC%8B%AD%EB%8B%88%EB%8B%A4.&points=3&chapters=1"><span data-ko="요약뚝딱 예시" data-en="SummarySnap example">요약뚝딱 예시</span></a></li>
+      <li><a href="shorts-planner/?url=https%3A%2F%2Fyoutu.be%2FdQw4w9WgXcQ&topic=%EC%98%88%EC%8B%9C+%EC%98%81%EC%83%81&duration=600&segment=30&count=5&signals=1%3A20%2C+3%EB%B6%84+5%EC%B4%88"><span data-ko="숏츠 양산기 예시" data-en="Shorts Planner example">숏츠 양산기 예시</span></a></li>
       </ul>
     </div>
   </section>
@@ -452,23 +724,35 @@
   var input=document.getElementById('search'), box=document.getElementById('searchBox'),
       clear=document.getElementById('clearSearch'), cards=[].slice.call(document.querySelectorAll('.card')),
       empty=document.getElementById('empty'), count=document.getElementById('count'),
-      toast=document.getElementById('toast'), toastTimer=null;
+      toast=document.getElementById('toast'), toastTimer=null,
+      filterBtns=[].slice.call(document.querySelectorAll('[data-cat-filter]')),
+      activeCat='all';
 
   function showToast(msg){
     toast.textContent=msg; toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){toast.classList.remove('show');},2600);
   }
+  var haystacks=cards.map(function(card){
+    var parts=[card.getAttribute('data-search')||'', card.textContent||''];
+    card.querySelectorAll('[data-ko]').forEach(function(el){
+      parts.push(el.getAttribute('data-ko')||''); parts.push(el.getAttribute('data-en')||'');
+    });
+    return parts.join(' ').toLowerCase();
+  });
   function applyFilter(){
     var q=input.value.trim().toLowerCase(), shown=0;
-    cards.forEach(function(card){
-      var hit=!q || card.getAttribute('data-search').toLowerCase().indexOf(q)>-1;
+    var tokens=q?q.split(/\s+/):[];
+    cards.forEach(function(card,i){
+      var catHit=activeCat==='all' ||
+        (card.getAttribute('data-cats')||'').split(/\s+/).indexOf(activeCat)>-1;
+      var hit=catHit && tokens.every(function(tok){return haystacks[i].indexOf(tok)>-1;});
       card.classList.toggle('hidden',!hit);
       if(hit) shown++;
     });
     empty.classList.toggle('show',shown===0);
     box.classList.toggle('has-text',input.value.length>0);
-    count.innerHTML=q ? STR[lang].found(shown) : STR[lang].all(cards.length);
+    count.innerHTML=(q||activeCat!=='all') ? STR[lang].found(shown) : STR[lang].all(cards.length);
   }
   function setLang(next){
     lang=(next==='en')?'en':'ko';
@@ -489,6 +773,15 @@
   document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
   input.addEventListener('input',applyFilter);
   clear.addEventListener('click',function(){input.value=''; applyFilter(); input.focus();});
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      activeCat=btn.getAttribute('data-cat-filter');
+      filterBtns.forEach(function(b){
+        b.setAttribute('aria-pressed',b===btn?'true':'false');
+      });
+      applyFilter();
+    });
+  });
   setLang(lang);
 
   document.getElementById('copyLink').addEventListener('click',function(ev){
@@ -540,25 +833,29 @@
 /* Shortcut link builder */
 (function(){
   var STR={
-    ko:{copied:'링크를 복사했어요. 단축어의 "URL 열기"에 붙여 넣으세요.',
+    ko:{preview:function(name,field,val){return val?'열면: '+name+' · '+field+'='+val+' (자동 실행)':'열면: '+name+' (입력하면 자동 실행 링크가 됩니다)';},
+        copied:'링크를 복사했어요. 단축어의 "URL 열기"에 붙여 넣으세요.',
         copyFail:'복사가 막혔어요. 링크 칸을 눌러 직접 복사해 주세요.',
-        ph:{'hashtag-snap':'예: 제주여행','caption-snap':'예: 안녕하세요. 오늘은 제주 바다를 봅니다!',
+        ph:{'full-pack':'예: 제주 카페 투어','upload-pack':'예: 제주 카페 투어',
+            'hook-snap':'예: 제주 카페 투어','hashtag-snap':'예: 제주여행','caption-snap':'예: 안녕하세요. 오늘은 제주 바다를 봅니다!',
             'thumbnail-snap':'예: 제주 카페 투어','script-snap':'예: 자취생 냉장고 정리',
             'comment-snap':'예: 영상 너무 좋아요!','summary-snap':'예: 대본 원문을 붙여 넣으세요',
             'shorts-planner':'예: https://youtu.be/영상주소'}},
-    en:{copied:'Link copied. Paste it into the "Open URL" action of your shortcut.',
+    en:{preview:function(name,field,val){return val?'Opens: '+name+' · '+field+'='+val+' (auto-runs)':'Opens: '+name+' (add input for an auto-run link)';},
+        copied:'Link copied. Paste it into the "Open URL" action of your shortcut.',
         copyFail:'Copy was blocked. Tap the link field and copy it manually.',
-        ph:{'hashtag-snap':'e.g. Jeju trip','caption-snap':'e.g. Hello. Today we see the Jeju sea!',
+        ph:{'full-pack':'e.g. Jeju cafe tour','upload-pack':'e.g. Jeju cafe tour',
+            'hook-snap':'e.g. Jeju cafe tour','hashtag-snap':'e.g. Jeju trip','caption-snap':'e.g. Hello. Today we see the Jeju sea!',
             'thumbnail-snap':'e.g. Jeju cafe tour','script-snap':'e.g. Fridge clean-out tips',
             'comment-snap':'e.g. Love this video!','summary-snap':'e.g. Paste your source text',
             'shorts-planner':'e.g. https://youtu.be/video-id'}}
   };
   function curLang(){
-    try{ return localStorage.getItem('creator-snap-lang')==='en' ? 'en' : 'ko'; }catch(e){ return 'ko'; }
+    return document.documentElement.lang==='en' ? 'en' : 'ko';
   }
   var tool=document.getElementById('scTool'), input=document.getElementById('scInput'),
       link=document.getElementById('scLink'), open=document.getElementById('scOpen'),
-      status=document.getElementById('scStatus');
+      status=document.getElementById('scStatus'), preview=document.getElementById('scPreview');
   if(!tool||!input||!link) return;
   function build(){
     var opt=tool.options[tool.selectedIndex];
@@ -567,8 +864,9 @@
     if(input.value.trim()) url.searchParams.set(field, input.value.trim());
     link.value=url.href; open.href=url.href;
     input.placeholder=STR[curLang()].ph[tool.value]||'';
+    if(preview) preview.textContent=STR[curLang()].preview(opt.textContent.trim(),field,input.value.trim());
   }
-  tool.addEventListener('change',build);
+  tool.addEventListener('change',function(){input.value=''; status.textContent=''; build(); input.focus();});
   input.addEventListener('input',build);
   document.getElementById('langKo').addEventListener('click',function(){setTimeout(build,0);});
   document.getElementById('langEn').addEventListener('click',function(){setTimeout(build,0);});
@@ -583,6 +881,31 @@
         status.textContent=STR[curLang()].copied;
       },fallback);
     }else{ fallback(); }
+  });
+  document.querySelectorAll('.recipe-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=new URL(btn.getAttribute('data-url'), location.href).href;
+      var toast=document.getElementById('toast');
+      function show(msg){
+        if(!toast) return;
+        toast.textContent=msg; toast.classList.add('show');
+        setTimeout(function(){toast.classList.remove('show');},2600);
+      }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        var ok=false;
+        try{ ok=document.execCommand('copy'); }catch(e){}
+        ta.remove();
+        show(ok?STR[curLang()].copied:STR[curLang()].copyFail);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          show(STR[curLang()].copied);
+        },fallback);
+      }else{ fallback(); }
+    });
   });
   build();
 })();

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업로드팩뚝딱 UploadPack</title><style>
+:root{--cream:#FFF8EC;--ink:#3D2C29;--muted:#66504A;--faint:#8A7168;--accent:#5B6EE1;--deep:#3D4FB8;--card:#E1E5FB;--bounce:cubic-bezier(.34,1.65,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);min-height:100vh;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background-color:var(--cream);background-image:radial-gradient(rgba(255,158,94,.20) 2.2px,transparent 2.3px),radial-gradient(rgba(79,179,232,.16) 2.2px,transparent 2.3px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+main{max-width:860px;margin:0 auto;padding:68px 22px 80px;animation:pop .7s var(--bounce) backwards}
+@keyframes pop{0%{opacity:0;transform:translateY(26px) scale(.97)}60%{opacity:1}100%{opacity:1;transform:none}}
+h1{display:inline-block;font-size:clamp(2rem,5.5vw,2.9rem);margin:0 0 16px;letter-spacing:-.035em;line-height:1.15;font-weight:900;background:linear-gradient(transparent 62%,var(--card) 62%,var(--card) 94%,transparent 94%);padding:0 .08em;border-radius:.12em}
+.sub{color:#5C4741;line-height:1.72;max-width:640px;font-size:1.04rem;font-weight:600;margin:0 0 8px}
+.note{color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.65;margin:18px 0 4px;padding:15px 19px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.3deg)}
+label{display:block;margin:30px 0 10px;font-weight:900;font-size:.97rem;letter-spacing:-.01em}
+input,textarea,select{width:100%;padding:16px 19px;line-height:1.55;border-radius:20px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:600;outline:none;box-shadow:3px 3px 0 rgba(61,44,41,.18);transition:box-shadow .3s,transform .35s var(--bounce)}
+input::placeholder,textarea::placeholder{color:var(--faint);font-weight:600}
+input:focus,textarea:focus,select:focus{box-shadow:4px 5px 0 var(--accent);transform:translateY(-2px)}
+textarea{min-height:122px;line-height:1.65;resize:vertical}
+button{min-height:54px;padding:15px 30px;border:2.5px solid var(--ink);border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:900;cursor:pointer;margin:26px 10px 0 0;box-shadow:4px 4px 0 var(--ink);transition:transform .4s var(--bounce),box-shadow .3s,filter .25s}
+button:hover{transform:translateY(-3px) rotate(-.6deg) scale(1.03);box-shadow:5px 7px 0 var(--ink);filter:brightness(1.06)}
+button:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+button.secondary{background:#fff;color:var(--ink)}
+button.secondary:hover{background:var(--card)}
+#out{min-height:260px;white-space:pre-wrap;background:var(--card)}
+#msg{color:var(--deep);min-height:28px;white-space:pre-line;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
+:focus-visible{outline:3px solid #5B6EE1;outline-offset:3px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+.lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.lang-toggle button{margin:0;padding:7px 16px;border:0;background:transparent;color:var(--muted);box-shadow:none;font-size:.9rem;font-weight:800}
+.lang-toggle button:hover{transform:scale(1.06);color:var(--ink);box-shadow:none;filter:none}
+.lang-toggle button:active{transform:scale(.94);box-shadow:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 22px;padding:9px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg);transition:transform .4s var(--bounce),box-shadow .3s}
+.back:hover{transform:translateY(-3px) rotate(0deg) scale(1.04);box-shadow:4px 6px 0 var(--ink);color:var(--deep)}
+.back:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.howto{margin:22px 0 6px;padding:20px 22px 16px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.howto h2{margin:0 0 12px;font-size:1.08rem;font-weight:900;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:1.4em;line-height:1.75;font-weight:600;color:#4A3833}
+.howto .ex{margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);line-height:1.65;font-weight:600;font-size:.95rem}
+.howto .warn{margin:12px 0 4px;color:var(--deep);line-height:1.65;font-weight:800;font-size:.93rem}
+.use{margin:22px 0 0;padding:18px 22px 14px;border:2.5px dashed var(--ink);border-radius:24px;background:#fff;line-height:1.75;font-weight:600;color:#4A3833}
+.use h2{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+.use p{margin:0 0 6px}
+@media (max-width:560px){main{padding:72px 16px 60px}h1{font-size:1.85rem;max-width:calc(100% - 132px)}button{padding:13px 20px;margin-right:8px;min-height:50px}.lang-toggle{top:12px;right:12px}.lang-toggle button{padding:8px 14px;min-height:38px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}main,.note{transform:none}}
+</style></head><body><main>
+<a class="back" href="../">← 도구 모음으로 / All tools</a>
+<h1>업로드팩뚝딱 UploadPack</h1><p class="sub">업로드 직전 필요한 제목·설명란·해시태그·고정댓글·썸네일 문구를 한 번에 만듭니다. / Titles, description, hashtags, pinned comments, and thumbnail phrases, ready for upload.</p>
+<p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
+<section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>영상 주제를 한 줄로 적으세요. / Write your video topic in one line.</li><li>키워드와 플랫폼, 언어를 고르세요. / Add keywords and pick the platform and language.</li><li>만들기를 누르고 항목별 복사 버튼으로 가져가세요. / Press Generate and take each part with its copy button.</li></ol><p class="ex"><strong>예시 / Example</strong> 주제 “제주 카페 투어” → 글자 수가 표시된 제목 후보와 설명란 초안 / Topic “Jeju cafe tour” → title ideas with character counts and a description draft</p><p class="warn">주의: 설명란의 대괄호 부분은 장소·날짜처럼 직접 채워야 하는 자리입니다. / Note: The bracketed part of the description is yours to fill in, such as place and date.</p></section>
+<label for="topic">영상 주제 / Video topic</label><input id="topic" data-field type="text" placeholder="예: 제주 카페 투어 / e.g. Jeju cafe tour"><label for="keywords">키워드 (쉼표 구분, 비워도 됨) / Keywords (comma separated, optional)</label><input id="keywords" data-field type="text" placeholder="예: 오션뷰, 노을 / e.g. ocean view, sunset"><label for="platform">올릴 플랫폼 / Platform you will post on</label><select id="platform" data-field><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select><label for="language">결과 언어 / Result language</label><select id="language" data-field><option value="ko">한국어</option><option value="en">English</option><option value="both">둘 다 / Both</option></select>
+<button id="run" type="button">만들기 / Generate</button>
+<button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button class="secondary" type="button" data-copy-part="titles">제목만 복사 / Copy titles only</button>
+<button class="secondary" type="button" data-copy-part="hashtags">해시태그만 복사 / Copy hashtags only</button>
+<button class="secondary" type="button" data-copy-part="pinned">고정댓글만 복사 / Copy pinned comments only</button>
+<button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
+<button id="example" class="secondary" type="button">예시 채우기 / Fill example</button>
+<button id="clear" class="secondary" type="button">지우기 / Clear</button>
+<p id="msg" role="status"></p>
+<label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
+<section class="use"><h2>결과 활용법 / Using the result</h2><p>제목 후보는 글자 수를 보고 골라 제목란에 붙이세요. / Check the character counts, pick a title, and paste it into the title field.</p><p>설명란 초안의 대괄호를 채운 뒤 해시태그를 아래에 붙이세요. / Fill in the bracketed part, then paste the hashtags underneath.</p><p>인스타그램과 틱톡은 제목 후보를 캡션 첫 줄로 쓰면 됩니다. / On Instagram and TikTok, use a title idea as the first caption line.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>업로드팩을 복사해 다른 AI에 붙여 넣으세요. / Copy the upload pack into another AI.</p><p>프롬프트 예시: “이 제목 후보 중 클릭될 만한 하나를 골라 이유를 알려 줘.” / Prompt example: “Pick the most clickable of these titles and say why.”</p></section>
+</main>
+<script>window.DOWNLOAD_NAME="upload-pack.txt";</script>
+<script data-core>
+
+function cleanText(v){let s=String(v??'');const before=s;
+ s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+ s=s.replace(/<[^>]+>/g,' ');
+ s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
+ s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
+ s=s.replace(/\b\d{6}[- ]?[1-4]\d{6}\b/g,' ');
+ s=s.replace(/\b(?:\d{4}[- ]){3}\d{4}\b/g,' ').replace(/\b\d{13,}\b/g,' ');
+ s=s.replace(/\+\d{1,3}[- ]?(?:\(?\d{2,4}\)?[- ]?){2,4}\d{4}\b/g,' ');
+ s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}\b/g,' ');
+ s=s.replace(/\b0\d{1,2}[- ]\d{3,4}[- ]\d{4}\b/g,' ');
+ const removed=s!==before;
+ s=s.replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'").replace(/&nbsp;/gi,' ');
+ s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
+ s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ return {text:s,removed};}
+function need(v,label){const c=cleanText(v);if(!/[\p{L}\p{N}]/u.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
+function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
+ for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[\p{L}\p{N}]/u.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
+ return {list:out,removed:c.removed};}
+function warnRemoved(w,c){const m='개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.';if(c&&c.removed&&!w.includes(m))w.push(m);}
+function intIn(v,min,max,label,def){if(v===''||v===null||v===undefined)return def;const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw new Error(label+'은(는) '+min+'~'+max+' 정수여야 합니다. / '+label+' must be an integer '+min+'-'+max+'.');return n;}
+function checkPlatform(p){if(!['youtube','instagram','tiktok'].includes(p))throw new Error('플랫폼은 youtube·instagram·tiktok 중 하나여야 합니다. / Platform must be youtube, instagram, or tiktok.');return p;}
+function checkLang(l){if(!['ko','en','both'].includes(l))throw new Error('언어는 ko·en·both 중 하나여야 합니다. / Language must be ko, en, or both.');return l;}
+function parseInput(input){const warnings=[];const t=need(input.topic,'주제 / Topic');warnRemoved(warnings,t);
+ const kw=keywords(input.keywords);warnRemoved(warnings,kw);
+ const platform=checkPlatform(input.platform||'youtube');
+ const lang=checkLang(input.language||'ko');
+ const strip=x=>x.replace(/[!?。…~.]+$/,'').trim();
+ const topic=strip(t.text);
+ if(kw.list.length>5)warnings.push('키워드가 많아 앞 5개만 사용했습니다. / Many keywords; only the first 5 were used.');
+ const ks=kw.list.slice(0,5).map(strip).filter(Boolean);
+ return {warnings,topic,ks,platform,lang};}
+function josa(w,batchim,noBatchim){const ch=String(w).trim().slice(-1);const code=ch.charCodeAt(0);
+ if(code>=0xAC00&&code<=0xD7A3){const jong=(code-0xAC00)%28;
+  if(batchim==='으로'&&jong===8)return noBatchim;
+  return jong?batchim:noBatchim;}
+ return noBatchim;}
+function tagify(s){return '#'+String(s).trim().replace(/^#+/,'').replace(/[^\p{L}\p{N}_]+/gu,'');}
+function makeTags(topic,ks,platform,lang){
+ const generic=lang==='en'?['creator','video','shorts','daily','vlog','tips']:['크리에이터','영상','쇼츠','일상','브이로그','꿀팁'];
+ const raw=[topic.replace(/\s+/g,''),...ks,...topic.split(/\s+/),...generic,...ks.map(k=>k+(lang==='en'?'diary':'기록'))];
+ const seen=new Set(),tags=[];
+ for(const x of raw){const tag=tagify(x);if(tag.length<2||/^#\d+$/.test(tag))continue;const key=tag.toLowerCase();if(seen.has(key))continue;seen.add(key);tags.push(tag);}
+ const cap=platform==='tiktok'?10:12;
+ return tags.slice(0,cap);}
+function titleItems(topic,ks,lang){const k=ks[0]||topic;
+ const rows=lang==='en'?[
+  ['Question','Where do you start with '+topic+'?'],
+  ['Essentials',topic+': the essentials'],
+  ['Curiosity','The easy-to-miss point in '+topic],
+  ['Keyword',topic+' through '+k],
+  ['Scene','The '+k+' moment in '+topic],
+  ['Full run',topic+', start to finish']]:[
+  ['질문형',topic+', 어디서부터 시작할까요?'],
+  ['핵심형',topic+' 핵심 정리'],
+  ['호기심형',topic+'에서 놓치기 쉬운 지점'],
+  ['키워드형',k+josa(k,'으로','로')+' 보는 '+topic],
+  ['장면형',k+' 장면이 남는 '+topic],
+  ['정리형',topic+' 처음부터 끝까지']];
+ const seen=new Set(),out=[];
+ for(const [type,text] of rows){const key=text.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push({type,text,chars:[...text].length});}
+ return out;}
+function thumbPhrases(topic,ks,lang){const k=ks[0]||topic;
+ const rows=lang==='en'?[topic,'Why '+topic+'?','The '+k+' moment',topic+', the point','Easy to miss: '+k]
+  :[topic,'왜 '+topic+'일까?',k+', 핵심 장면',topic+'의 포인트','놓치기 쉬운 '+k];
+ return [...new Set(rows)];}
+function description(topic,ks,platform,lang){
+ if(lang==='en'){
+  const focus=ks.length?'This video focuses on '+ks.join(', ')+'.':'This video focuses on the key moments of the topic.';
+  const lines=[topic+'.',focus,'[Add your place, date, or materials here]','Which part are you most curious about? Tell us in the comments.'];
+  return lines.join('\n');}
+ const focus=ks.length?'이번 영상에서는 '+ks.join(', ')+josa(ks[ks.length-1],'을','를')+' 중심으로 살펴봅니다.':'이번 영상에서는 주제의 핵심 장면을 중심으로 살펴봅니다.';
+ const lines=[topic+' 이야기를 담았습니다.',focus,'[장소·날짜·준비물을 직접 적어 주세요]','여러분은 어떤 부분이 가장 궁금하세요? 댓글로 알려 주세요.'];
+ return lines.join('\n');}
+function pinnedComments(topic,ks,lang){const k=ks[0]||topic,k2=ks[1];
+ if(lang==='en')return [
+  'What part of '+topic+' are you most curious about? Tell us in the comments.',
+  k2?'Which would you like to see first, '+k+' or '+k2+'?':'What topic would you like to see next?',
+  'Share your own experience in the comments. We will keep it in mind for the next video.'];
+ return [
+  topic+'에서 가장 궁금한 부분은 무엇인가요? 댓글로 알려 주세요.',
+  k2?k+josa(k,'과','와')+' '+k2+' 중 먼저 보고 싶은 쪽을 골라 주세요.':'다음 영상에서 이어서 보고 싶은 주제를 알려 주세요.',
+  '여러분의 경험도 댓글로 나눠 주세요. 다음 영상에서 참고하겠습니다.'];}
+function hookItems(topic,ks,lang){const k=ks[0]||topic,k2=ks[1]||k;
+ const rows=lang==='en'?[
+  ['Question','Where do you start with '+topic+'?',topic+'?'],
+  ['Question','Why does '+k+' matter here?',k+'?'],
+  ['Curiosity','There is an easy-to-miss point in '+topic+'.','Easy to miss'],
+  ['Curiosity','Once you see '+k+', '+topic+' looks different.','See '+k],
+  ['Relatable',topic+' can feel tricky at first.','Tricky at first?'],
+  ['Relatable','Not sure where to begin with '+k+'?','Where to begin?'],
+  ['Twist','It is simpler than it looks: the key is '+k+'.','Simpler than it looks'],
+  ['Twist','Start with '+k2+', not with everything at once.','Start with '+k2],
+  ['Statement','Today we jump straight into '+topic+'.',topic],
+  ['Statement','Let us look at the essentials of '+topic+'.','The essentials'],
+  ['Scene','We start with the '+k+' moment.','The '+k+' moment'],
+  ['Scene','Watch '+k2+' first, then the rest follows.','Watch '+k2+' first']]:[
+  ['질문형',topic+', 어디서부터 봐야 할까요?',topic+'?'],
+  ['질문형',k+', 왜 봐야 할까요?',k+'?'],
+  ['호기심형',topic+'에서 놓치기 쉬운 지점이 있습니다.','놓치기 쉬운 지점'],
+  ['호기심형',k+josa(k,'을','를')+' 보면 '+topic+josa(topic,'이','가')+' 다르게 보입니다.',k+josa(k,'을','를')+' 보면'],
+  ['공감형','처음엔 '+topic+josa(topic,'이','가')+' 막막하게 느껴질 수 있습니다.','처음엔 막막하죠'],
+  ['공감형',k+', 어디서부터 시작할지 고민되시죠?','어디서부터 시작할까요'],
+  ['반전형','생각보다 단순합니다. 핵심은 '+k+'입니다.','생각보다 단순합니다'],
+  ['반전형','전부 한 번에 보지 말고 '+k2+'부터 보세요.',k2+'부터 보세요'],
+  ['선언형','오늘은 '+topic+josa(topic,'을','를')+' 바로 보여드리겠습니다.',topic],
+  ['선언형',topic+'의 핵심만 짚어보겠습니다.','핵심만 짚어보기'],
+  ['장면형',k+' 장면부터 시작합니다.',k+' 장면부터'],
+  ['장면형',k2+josa(k2,'을','를')+' 먼저 보면 나머지가 이어집니다.',k2+josa(k2,'을','를')+' 먼저 보세요']];
+ const seen=new Set(),out=[];
+ for(const [type,text,caption] of rows){const key=text.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push({type,text,caption,lang});}
+ return out;}
+function recommendHook(items,topic,ks){let best=items[0],bestScore=-1;
+ for(const it of items){const len=[...it.text].length;let score=100-Math.abs(len-24)*2;
+  if(it.text.includes(topic))score+=10;if(ks.some(k=>it.text.includes(k)))score+=6;
+  if(score>bestScore){bestScore=score;best=it;}}
+ return best;}
+
+function pack(topic,ks,platform,lang){
+ const titles=titleItems(topic,ks,lang);const desc=description(topic,ks,platform,lang);
+ const tags=makeTags(topic,ks,platform,lang);const pinned=pinnedComments(topic,ks,lang);
+ const thumbs=thumbPhrases(topic,ks,lang);
+ const H=lang==='en'?['[Title ideas]','[Description draft]','[Hashtags]','[Pinned comment ideas]','[Thumbnail phrases]',' chars']
+   :['[제목 후보]','[설명란 초안]','[해시태그]','[고정댓글 후보]','[썸네일 문구]','자'];
+ const text=[H[0],...titles.map((x,i)=>(i+1)+'. ['+x.type+'] '+x.text+' ('+x.chars+H[5]+')'),'',
+   H[1],desc,'',H[2],tags.join(' '),'',
+   H[3],...pinned.map((x,i)=>(i+1)+'. '+x),'',
+   H[4],...thumbs.map((x,i)=>(i+1)+'. '+x)].join('\n');
+ return {text,titles,desc,tags,pinned,thumbs,
+   parts:{titles:titles.map(x=>x.text).join('\n'),description:desc,
+     hashtags:tags.join(' '),pinned:pinned.join('\n')}};}
+function run(input){const p=parseInput(input);
+ const langs=p.lang==='both'?['ko','en']:[p.lang];
+ const packs=langs.map(l=>pack(p.topic,p.ks,p.platform,l));
+ const text=packs.length===2?packs[0].text+'\n\n--- English ---\n'+packs[1].text:packs[0].text;
+ const parts={};
+ for(const key of Object.keys(packs[0].parts))parts[key]=packs.map(x=>x.parts[key]).join('\n\n');
+ return {text,warnings:p.warnings,parts,titles:packs[0].titles,hashtags:packs.flatMap(x=>x.tags)};}
+globalThis.ToolCore={run};
+
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
+const DEFAULTS=collect();
+let lastResult=null;
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());lastResult=r;$('out').value=r.text;
+ const stats='결과 '+r.text.length+'자 · '+r.text.split('\n').length+'줄 / Result: '+r.text.length+' chars, '+r.text.split('\n').length+' lines';
+ $('msg').textContent=[...(r.warnings||[]),stats].join('\n');}catch(e){lastResult=null;$('out').value='';$('msg').textContent=e.message;}});
+async function copyText(t){if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
+ catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  const ok=document.execCommand&&document.execCommand('copy');ta.remove();
+  $('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}}
+$('copy').addEventListener('click',()=>copyText($('out').value));
+document.querySelectorAll('[data-copy-part]').forEach(b=>b.addEventListener('click',()=>{
+ if(!lastResult){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ copyText(lastResult.parts[b.getAttribute('data-copy-part')]);}));
+$('example').addEventListener('click',()=>{const ex={topic:'제주 카페 투어',keywords:'오션뷰, 노을',platform:'instagram',language:'ko'};
+ Object.keys(ex).forEach(id=>{if($(id))$(id).value=ex[id];});$('run').click();});
+$('clear').addEventListener('click',()=>{document.querySelectorAll('[data-field]').forEach(el=>{
+  if(el.type==='checkbox')el.checked=!!DEFAULTS[el.id];else el.value=DEFAULTS[el.id]??'';});
+ lastResult=null;$('out').value='';$('msg').textContent='입력과 결과를 지웠습니다. / Cleared input and result.';});
+$('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+ const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
+
+</script>
+<script>
+(function(){
+  var PH={'댓글을 붙여 넣으세요':'Paste the comment',
+          '댓글에서 본 타임스탬프를 붙여 넣으세요':'Paste timestamps from the comments',
+          '00:00 시작\n대본을 붙여 넣으세요':'00:00 Start\nPaste your script'};
+  var lang='ko';
+  try{lang=localStorage.getItem('creator-snap-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');}catch(e){}
+  if(lang!=='en')lang='ko';
+
+  var bar=document.createElement('div');
+  bar.className='lang-toggle'; bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','언어 선택 / Language');
+  bar.innerHTML='<button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button>';
+  document.body.appendChild(bar);
+
+  var main=document.querySelector('main');
+  var nodes=[];
+  (function walk(el){
+    for(var i=0;i<el.childNodes.length;i++){
+      var n=el.childNodes[i];
+      if(n.nodeType===3 && n.nodeValue.indexOf(' / ')>-1) nodes.push({node:n,orig:n.nodeValue});
+      else if(n.nodeType===1 && n.tagName!=='SCRIPT' && n.tagName!=='TEXTAREA') walk(n);
+    }
+  })(main);
+  var phs=[];
+  main.querySelectorAll('[placeholder]').forEach(function(el){
+    phs.push({el:el,orig:el.getAttribute('placeholder')});
+  });
+
+  function pick(orig){
+    var i=orig.indexOf(' / ');
+    if(i<0) return orig;
+    return lang==='ko' ? orig.slice(0,i) : orig.slice(i+3);
+  }
+  function apply(){
+    document.documentElement.lang=lang;
+    nodes.forEach(function(it){it.node.nodeValue=pick(it.orig);});
+    phs.forEach(function(it){
+      it.el.placeholder = it.orig.indexOf(' / ')>-1 ? pick(it.orig)
+        : (lang==='en' && PH[it.orig] ? PH[it.orig] : it.orig);
+    });
+    bar.querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang?'true':'false');
+    });
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    lang=b.getAttribute('data-lang');
+    try{localStorage.setItem('creator-snap-lang',lang);}catch(err){}
+    apply();
+  });
+  apply();
+})();
+</script>
+<script>
+/* Shortcut link support: ?fieldId=value fills inputs and auto-runs.
+   Siri Shortcuts / Bixby quick commands open these links. */
+(function(){
+  try{
+    var p=new URLSearchParams(location.search), applied=false;
+    document.querySelectorAll('[data-field]').forEach(function(el){
+      if(!el.id || !p.has(el.id)) return;
+      var v=p.get(el.id);
+      if(el.type==='checkbox'){ el.checked=/^(1|true|yes|on)$/i.test(v); applied=true; }
+      else if(el.tagName==='SELECT'){
+        var ok=false;
+        for(var i=0;i<el.options.length;i++){ if(el.options[i].value===v){ ok=true; break; } }
+        if(ok){ el.value=v; applied=true; }
+      }
+      else { el.value=v; applied=true; }
+    });
+    if(applied){ var b=document.getElementById('run'); if(b) b.click(); }
+  }catch(e){/* bad params are ignored */}
+})();
+</script>
+</body></html>

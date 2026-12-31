@@ -16,7 +16,7 @@ Generates scored thumbnail phrases from your topic and keywords. No invented num
 
 ### 결과 활용법
 
-- 마음에 드는 문구 하나를 골라 복사하세요.
+- 마음에 드는 문구 하나를 골라 복사하세요. ‘번호·점수 없이 복사’ 버튼으로 문구만 복사할 수 있고, 키워드는 최대 세 개까지 문구에 나눠 들어갑니다. ‘둘 다’ 언어는 한국어·영어를 번갈아 보여줍니다. ‘예시 채우기’·‘지우기’ 버튼과 결과 글자 수·줄 수 표시가 있습니다.
 - 썸네일 제작 앱에 큰 글자로 넣고, 제목과 겹치지 않게 하세요.
 - 점수는 길이 기준 참고값입니다. 최종 선택은 직접 하세요.
 
@@ -35,7 +35,7 @@ Note: Text only. It does not make the thumbnail image or invent numbers.
 
 ### Using the result
 
-- Pick one phrase you like and copy it.
+- Pick one phrase you like and copy it. Copy without scores strips numbers and scores; up to three keywords are spread across phrases, and Both alternates Korean and English. Fill example, Clear, and a result character/line count are included.
 - Put it in large type in your thumbnail app, without repeating the title.
 - Scores are a length-based guide. Make the final pick yourself.
 

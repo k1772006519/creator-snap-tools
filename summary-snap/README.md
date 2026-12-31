@@ -17,7 +17,7 @@ Extractive summary: picks sentences with frequent terms, invents nothing, and us
 ### 결과 활용법
 
 - 요약은 설명란 맨 위에, 챕터는 설명란 아래에 붙이세요.
-- 한 줄 요약은 고정댓글이나 커뮤니티 글 첫 줄로 쓰세요.
+- 한 줄 요약은 고정댓글이나 커뮤니티 글 첫 줄로 쓰세요. "한 줄 요약만 복사" 버튼으로 따로 복사할 수 있습니다.
 - 챕터 시간은 원본과 맞는지 한 번 확인하세요.
 
 ### 다른 AI와 함께 쓰기
@@ -36,7 +36,7 @@ Note: It picks sentences from your source, invents nothing, and chapters use onl
 ### Using the result
 
 - Put the summary at the top of the description and chapters below it.
-- Use the one-line summary as a pinned comment or community post opener.
+- Use the one-line summary as a pinned comment or community post opener. The "Copy one-line summary" button copies just that line.
 - Check chapter times against the video once.
 
 ### Use with another AI

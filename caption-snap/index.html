@@ -50,6 +50,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
+<button id="copySrt" class="secondary" type="button">SRT만 복사 / Copy SRT only</button>
+<button id="copyVtt" class="secondary" type="button">VTT만 복사 / Copy VTT only</button>
+<button id="example" class="secondary" type="button">예시 채우기 / Fill example</button>
+<button id="clear" class="secondary" type="button">지우기 / Clear</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
 <section class="use"><h2>결과 활용법 / Using the result</h2><p>SRT 부분만 복사해 파일 이름을 .srt로 저장하세요. / Copy only the SRT part and save it with a .srt file name.</p><p>유튜브 스튜디오 자막 업로드나 편집 프로그램 자막 트랙에 넣으세요. / Upload it in YouTube Studio captions or your editor's caption track.</p><p>VTT는 웹 플레이어용입니다. 둘 중 필요한 하나만 쓰면 됩니다. / VTT is for web players. Use whichever one you need.</p><h2 style="margin-top:16px">다른 AI와 함께 쓰기 / Use with another AI</h2><p>결과를 복사해 ChatGPT·제미나이·클로드에 붙여 넣으세요. / Copy the result into ChatGPT, Gemini, or Claude.</p><p>프롬프트 예시: “이 자막을 자연스럽게 다듬어 줘. 시간 구간은 그대로 둬.” / Prompt example: “Polish these captions naturally. Keep the time ranges as they are.”</p></section>
@@ -57,49 +61,57 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <script>window.DOWNLOAD_NAME="captions.txt";</script>
 <script data-core>
 
-function cleanText(v){let s=String(v??'');let removed=false;
+function cleanText(v){let s=String(v??'');
  const before=s;
  s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
  s=s.replace(/<[^>]+>/g,' ');
  s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
  s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
- s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ s=s.replace(/\b\d{6}[- ]?[1-4]\d{6}\b/g,' ');
+ s=s.replace(/\b(?:\d{4}[- ]){3}\d{4}\b/g,' ').replace(/\b\d{15,16}\b/g,' ');
+ s=s.replace(/\+\d{1,3}[- ]?(?:\(?\d{2,4}\)?[- ]?){2,4}\d{4}\b/g,' ');
+ s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}\b/g,' ');
+ s=s.replace(/\b0\d{1,2}[- ]\d{3,4}[- ]\d{4}\b/g,' ');
+ const removed = s!==before;
  s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
  s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- removed = s!==before.trim();
  return {text:s,removed};}
-function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
+function need(v,label){const c=cleanText(v);if(!/[\p{L}\p{N}]/u.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
 function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
- for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[0-9A-Za-z가-힣]/.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
+ for(let k of c.text.split(/[,\n]/)){k=k.trim().replace(/^#+/,'');if(!/[\p{L}\p{N}]/u.test(k))continue;const key=k.toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(k);}
  return {list:out,removed:c.removed};}
-function warnRemoved(w,c){if(c&&c.removed)w.push('개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.');}
+function warnRemoved(w,c){const m='개인정보·URL·HTML 태그를 제거했습니다. / Removed personal info, URLs, or HTML tags.';if(c&&c.removed&&!w.includes(m))w.push(m);}
 function intIn(v,min,max,label){const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw new Error(label+'은(는) '+min+'~'+max+' 정수여야 합니다. / '+label+' must be an integer '+min+'-'+max+'.');return n;}
 function hasDigit(s){return /\d/.test(s);}
 
 
 function splitSentences(s){const parts=[];let cur='';
  for(let i=0;i<s.length;i++){const ch=s[i];cur+=ch;
-  if('。!?'.includes(ch)||ch==='\n'){if(cur.trim())parts.push(cur.trim());cur='';}
+  if('。!?…'.includes(ch)||ch==='\n'){const next=s[i+1]||'';
+   if(!'\"\'”’」』)'.includes(next)){if(cur.trim())parts.push(cur.trim());cur='';}}
+  else if('\"\'”’」』)'.includes(ch)&&/[。!?…]$/.test(s[i-1]||'')){const next=s[i+1]||'';
+   if(next===''||/\s/.test(next)){if(cur.trim())parts.push(cur.trim());cur='';}}
+  else if(ch==='~'&&/\s/.test(s[i+1]||'')){if(cur.trim())parts.push(cur.trim());cur='';}
   else if(ch==='.'){const prev=s[i-1]||'',next=s[i+1]||'';
    const decimal=/\d/.test(prev)&&/\d/.test(next);
-   const abbrev=/(?:^|\s)(?:Dr|Mr|Mrs|Ms|Prof|e\.g|i\.e)\.$/.test(cur);
+   const abbrev=/(?:^|\s)(?:Dr|Mr|Mrs|Ms|Prof|vs|e\.g|i\.e)\.$/.test(cur)||/(?:^|\s)[A-Z]\.$/.test(cur)||/(?:[A-Z]\.){2,}$/.test(cur);
    if(!decimal&&!abbrev&&(next===''||/\s/.test(next))){parts.push(cur.trim());cur='';}}}
- if(cur.trim())parts.push(cur.trim());return parts.filter(p=>/[0-9A-Za-z가-힣]/.test(p));}
-function wrap(s,max){const words=s.split(/\s+/),lines=[];let line='';
- for(const w of words){if(w.length>max){if(line)lines.push(line);for(let i=0;i<w.length;i+=max)lines.push(w.slice(i,i+max));line='';}
-  else if((line+' '+w).trim().length>max){lines.push(line);line=w;}else line=(line+' '+w).trim();}
+ if(cur.trim())parts.push(cur.trim());return parts.filter(p=>/[\p{L}\p{N}]/u.test(p));}
+function wrap(s,max){const words=s.split(/\s+/),lines=[];let line='';const len=x=>[...x].length;
+ for(const w of words){if(len(w)>max){if(line)lines.push(line);const cp=[...w];for(let i=0;i<cp.length;i+=max)lines.push(cp.slice(i,i+max).join(''));line='';}
+  else if(len((line+' '+w).trim())>max){lines.push(line);line=w;}else line=(line+' '+w).trim();}
  if(line)lines.push(line);const cues=[];for(let i=0;i<lines.length;i+=2)cues.push(lines.slice(i,i+2).join('\n'));return cues;}
-function fmt(sec,vtt){sec=Math.max(0,sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60),ms=Math.round((sec-Math.floor(sec))*1000);
+function fmt(sec,vtt){const total=Math.round(Math.max(0,sec)*1000);const h=Math.floor(total/3600000),m=Math.floor(total%3600000/60000),s=Math.floor(total%60000/1000),ms=total%1000;
  const p=(n,l=2)=>String(n).padStart(l,'0');return p(h)+':'+p(m)+':'+p(s)+(vtt?'.':',')+p(ms,3);}
 function run(input){const warnings=[];const c=need(input.script,'대본 / Script');warnRemoved(warnings,c);
  const duration=Number(input.duration);if(!Number.isFinite(duration)||duration<=0||duration>86400)throw new Error('전체 길이는 0보다 크고 86400초 이하여야 합니다. / Duration must be >0 and <=86400 seconds.');
  const max=intIn(input.maxChars,6,40,'한 줄 글자 수 / Max chars');
- const texts=[];for(const s of splitSentences(c.text))texts.push(...wrap(s,max));
+ const texts=[];for(const s of splitSentences(c.text))texts.push(...wrap(s,max).map(x=>x.replace(/-->/g,'\u2192')));
  if(!texts.length)throw new Error('자막으로 만들 문장이 없습니다. / No caption sentences found.');
  const weights=texts.map(t=>Math.max(1,t.replace(/\s/g,'').length));const total=weights.reduce((a,b)=>a+b,0);
  let t=0;const cues=texts.map((text,i)=>{const start=t;const end=i===texts.length-1?duration:t+duration*weights[i]/total;t=end;return{start,end,text};});
  const srt=cues.map((q,i)=>(i+1)+'\n'+fmt(q.start,false)+' --> '+fmt(q.end,false)+'\n'+q.text).join('\n\n');
- const vtt='WEBVTT\n\n'+cues.map(q=>fmt(q.start,true)+' --> '+fmt(q.end,true)+'\n'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('\n\n');
+ const vtt='WEBVTT\n\n'+cues.map(q=>fmt(q.start,true)+' --> '+fmt(q.end,true)+'\n'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join('\n\n');
  if(cues.some(q=>q.end-q.start<0.8))warnings.push('0.8초보다 짧은 자막이 있습니다. 전체 길이를 늘리거나 대본을 줄이세요. / Some cues are under 0.8s.');
  return{text:'[SRT]\n'+srt+'\n\n[VTT]\n'+vtt,warnings,cues,srt,vtt};}
 globalThis.ToolCore={run,splitSentences};
@@ -109,10 +121,23 @@ globalThis.ToolCore={run,splitSentences};
 
 const $=id=>document.getElementById(id);
 function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
-$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
-$('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
+const DEFAULTS=collect();
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;
+ const stats='결과 '+r.text.length+'자 · '+r.text.split('\n').length+'줄 / Result: '+r.text.length+' chars, '+r.text.split('\n').length+' lines';
+ $('msg').textContent=[...(r.warnings||[]),stats].join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+async function copyText(t){if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
  try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
- catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});
+ catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  const ok=document.execCommand&&document.execCommand('copy');ta.remove();
+  $('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}}
+$('copy').addEventListener('click',()=>copyText($('out').value));
+$('copySrt').addEventListener('click',()=>{const m=$('out').value.match(/\[SRT\]\n([\s\S]*?)\n\n\[VTT\]/);copyText(m?m[1]:'');});
+$('copyVtt').addEventListener('click',()=>{const m=$('out').value.match(/\[VTT\]\n([\s\S]*)$/);copyText(m?m[1]:'');});
+$('example').addEventListener('click',()=>{const ex={script:'안녕하세요. 오늘은 제주 노을을 봅니다! 정말 아름답습니다.',duration:'30',maxChars:'18'};
+ Object.keys(ex).forEach(id=>{if($(id))$(id).value=ex[id];});$('run').click();});
+$('clear').addEventListener('click',()=>{document.querySelectorAll('[data-field]').forEach(el=>{
+  if(el.type==='checkbox')el.checked=!!DEFAULTS[el.id];else el.value=DEFAULTS[el.id]??'';});
+ $('out').value='';$('msg').textContent='입력과 결과를 지웠습니다. / Cleared input and result.';});
 $('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
  const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=window.DOWNLOAD_NAME||'result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('msg').textContent='다운로드를 시작했습니다. / Download started.';});
 

@@ -16,7 +16,7 @@ Builds core tags from your topic and adds discovery/niche tags, capped at platfo
 
 ### 결과 활용법
 
-- 추천 세트를 복사해 설명란 맨 아래에 붙이세요.
+- 추천 세트를 복사해 설명란 맨 아래에 붙이세요. "추천 세트만 복사" 버튼을 쓰면 추천 세트만 복사됩니다.
 - 유튜브는 제목 위에 첫 3개가 표시됩니다. 제목용 첫 3개를 확인하세요.
 - 인스타그램과 틱톡은 캡션 끝에 붙이면 됩니다.
 
@@ -35,7 +35,7 @@ Note: Tags are built from your topic and keywords. Search volume is not guarante
 
 ### Using the result
 
-- Copy the recommended set to the bottom of your description.
+- Copy the recommended set to the bottom of your description. The "Copy recommended set" button copies only that set.
 - YouTube shows the first 3 above the title, so check those three.
 - On Instagram and TikTok, paste them at the end of the caption.
 

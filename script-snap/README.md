@@ -16,7 +16,7 @@ Builds a timed script skeleton from hook to close. Polish it in your own voice b
 
 ### 결과 활용법
 
-- 구간 순서 그대로 촬영하고 편집하세요.
+- 구간 순서 그대로 촬영하고 편집하세요. ‘대사만 복사’ 버튼으로 대사 줄만 모아 복사할 수 있습니다. ‘예시 채우기’·‘지우기’ 버튼과 결과 글자 수·줄 수 표시가 있습니다.
 - 각 구간 대사는 출발점입니다. 실제 경험과 숫자로 바꾸세요.
 - 자막 줄은 화면 자막으로 그대로 쓸 수 있습니다.
 
@@ -35,7 +35,7 @@ Note: This is a structure template, not a finished script. Rewrite it in your ow
 
 ### Using the result
 
-- Film and edit in the section order shown.
+- Film and edit in the section order shown. Copy lines only collects just the spoken lines. Fill example, Clear, and a result character/line count are included.
 - Treat each line as a starting point and swap in your real details.
 - The caption lines can go straight on screen.
 

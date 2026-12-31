@@ -5,7 +5,7 @@ import assert from 'node:assert';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tools = ['caption-snap','shorts-planner','thumbnail-snap','script-snap','comment-snap','hashtag-snap','summary-snap'];
+const tools = ['caption-snap','shorts-planner','thumbnail-snap','script-snap','comment-snap','hashtag-snap','summary-snap','full-pack','upload-pack','hook-snap'];
 let passed = 0;
 function ok(name, fn) { fn(); passed++; console.log('ok -', name); }
 function loadCore(slug) {
@@ -71,6 +71,11 @@ ok('summary en', () => { const r = C['summary-snap'].run({text:'The tram climbs 
 ok('summary no timestamps -> no invented chapters', () => { const r = C['summary-snap'].run({text:'첫 문장입니다 길게 씁니다. 둘째 문장도 길게 씁니다. 셋째 문장 역시 길게 씁니다.',points:3,chapters:true}); assert.equal(r.chapters.length,0); assert(r.warnings.length>=1); });
 ok('summary PII stripped + empty rejected', () => { const r = C['summary-snap'].run({text:'겨울 캠핑을 시작합니다. 문의는 test@example.com 입니다. 모닥불이 따뜻합니다. 밤하늘이 맑습니다.',points:3,chapters:false}); assert(noPII(r.text)); assert.throws(() => C['summary-snap'].run({text:'😀😀',points:3,chapters:false})); assert.throws(() => C['summary-snap'].run({text:src,points:8,chapters:true})); });
 
+ok('summary invalid/duplicate chapters excluded + warned, sorted', () => { const r = C['summary-snap'].run({text:'03:10 마무리\n제주 카페 투어를 마칩니다. 오션뷰가 아름다웠습니다.\n00:00 시작\n제주 카페 투어를 시작합니다. 바다가 보입니다.\n01:30 오션뷰\n창밖으로 바다가 펼쳐집니다. 커피 향이 은은합니다.\n01:30 중복\n중복 시간 설명입니다. 테스트 문장입니다.\n99:99 잘못된 시간\n잘못된 타임스탬프 문장입니다. 챕터가 되면 안 됩니다.\n00:75 초 오류\n초가 잘못된 문장입니다. 챕터가 되면 안 됩니다.',points:3,chapters:true}); assert.deepEqual(r.chapters,['00:00 시작','01:30 오션뷰','03:10 마무리']); assert(r.warnings.some(w=>w.includes('제외'))); });
+ok('summary chapters not starting at 00:00 warned', () => { const r = C['summary-snap'].run({text:'01:30 모닥불\n겨울 캠핑에서 모닥불을 피웠습니다. 밤하늘이 맑았습니다. 따뜻한 차를 마셨습니다.',points:3,chapters:true}); assert.deepEqual(r.chapters,['01:30 모닥불']); assert(r.warnings.some(w=>w.includes('00:00'))); });
+ok('summary duplicate sentences deduped', () => { const r = C['summary-snap'].run({text:'같은 문장입니다 길게 씁니다. 같은 문장입니다 길게 씁니다. 같은 문장입니다 길게 씁니다. 다른 문장도 있습니다 길게요.',points:3,chapters:false}); assert.equal(r.points.length,2); assert(r.warnings.length>=1); });
+ok('summary chapter title PII only -> single clear warning set', () => { const r = C['summary-snap'].run({text:'00:00 test@example.com\n여정을 시작합니다 길게 씁니다. 산을 올랐습니다 천천히요. 경치가 아름다웠습니다 정말로요.',points:3,chapters:true}); assert.equal(r.chapters.length,0); assert(!r.warnings.some(w=>w.includes('줄 시작에 타임스탬프가 없어'))); assert(r.warnings.some(w=>w.includes('제외'))); assert(noPII(r.text)); });
+
 // shortcut link params (?field=value autofill + autorun)
 ok('shortcut params present in all tools', () => {
   for (const slug of tools) {
@@ -89,5 +94,41 @@ ok('shortcut param parsing values', () => {
   assert.equal(p.get('count'), '15');
   assert.equal(p.has('missing'), false);
 });
+
+
+// 2026-12-31 audit regressions (existing tools)
+ok('caption timestamp ms carry + arrow', () => { const r = C['caption-snap'].run({script:'안녕 --> 세상입니다. 반갑습니다.',duration:1.9999,maxChars:18}); assert(!r.srt.includes(',1000')); assert(!r.srt.split('\n').some(l=>l.includes('안녕 -->'))); });
+ok('caption japanese + long number stripped + double space no warn', () => { const r = C['caption-snap'].run({script:'こんにちは世界です。今日は良い天気です。',duration:10,maxChars:18}); assert(r.cues.length>=1);
+  const p = C['caption-snap'].run({script:'번호는 1234-5678-9012-3456 입니다. 감사합니다.',duration:10,maxChars:18}); assert(!p.text.includes('1234'));
+  assert.equal(C['caption-snap'].run({script:'안녕  세상입니다. 반갑습니다.',duration:10,maxChars:18}).warnings.length,0); });
+ok('thumbnail both balanced', () => { const r = C['thumbnail-snap'].run({topic:'제주 카페 투어',keywords:'오션뷰, 노을, 디저트',count:6,language:'both'}); assert.equal(r.items.length,6);
+  assert(r.items.some(x=>/[가-힣]/.test(x.text)) && r.items.some(x=>/[A-Za-z]/.test(x.text))); assert.throws(() => C['thumbnail-snap'].run({topic:'주제',keywords:'',count:6,language:'fr'})); });
+ok('script english labels + keyword cap warn', () => { const r = C['script-snap'].run({topic:'Morning routine',keywords:'a,b,c,d,e,f,g,h,i',duration:60,language:'en'}); assert(!r.text.includes('대사')); assert(r.warnings.length>=1); });
+ok('comment bogus purpose + www spam warn', () => { assert.throws(() => C['comment-snap'].run({comment:'좋아요',purpose:'bogus',count:3,language:'ko'}));
+  const r = C['comment-snap'].run({comment:'www.example.com 홍보합니다',purpose:'calm',count:3,language:'ko'}); assert(r.warnings.length>=1); });
+ok('hashtag en no korean suffix + numeric tag excluded', () => { const r = C['hashtag-snap'].run({topic:'Lisbon sunset 2026',keywords:'tram',platform:'youtube',count:10,language:'en'}); assert(!r.text.includes('기록')); assert(!r.tags.includes('#2026')); });
+ok('summary chapter cleanup', () => { const r = C['summary-snap'].run({text:'01:30 둘째 부분입니다 길게 씁니다.\n00:00 첫 부분입니다 길게 씁니다.\n00:75 잘못된 시간입니다 길게 씁니다.\n00:00 중복 시간입니다 길게 씁니다.',points:3,chapters:true});
+  assert.deepEqual(r.chapters.map(c=>c.slice(0,5)),['00:00','01:30']); assert(r.warnings.length>=1); });
+ok('shorts korean time + hour format', () => { const r = C['shorts-planner'].run({url:'https://www.youtube.com/v/dQw4w9WgXcQ',topic:'긴 영상',duration:7200,segment:60,count:3,signals:'5분 1시간 9:99'}); assert(r.text.includes('1:')); assert(r.warnings.length>=1); });
+
+// new tools: full-pack / upload-pack / hook-snap
+ok('full-pack ko sections', () => { const r = C['full-pack'].run({topic:'리스본 노을 드라이브',keywords:'포르투갈, 트램',platform:'youtube',language:'ko',duration:30});
+  assert(r.text.includes('[후킹 문장 + 자막]') && r.text.includes('[고정댓글 후보]')); assert.equal(r.bounds.at(-1),30);
+  assert(r.parts.hashtags.startsWith('#')); assert(!/\d/.test(r.titles.map(t=>t.text).join(''))); });
+ok('full-pack en/both + default duration', () => { assert.equal(C['full-pack'].run({topic:'Lisbon drive',keywords:'tram',platform:'tiktok',language:'en',duration:''}).duration,30);
+  assert(C['full-pack'].run({topic:'제주 카페',keywords:'',platform:'youtube',language:'both',duration:600}).text.includes('--- English ---')); });
+ok('upload-pack title chars', () => { const r = C['upload-pack'].run({topic:'제주 카페 투어',keywords:'오션뷰, 노을',platform:'instagram',language:'ko'});
+  for (const t of r.titles) assert.equal(t.chars,[...t.text].length); assert(!/\d/.test(r.parts.titles)); });
+ok('hook-snap count + recommended', () => { const r = C['hook-snap'].run({topic:'자취생 냉장고 정리',keywords:'유통기한',platform:'youtube',language:'ko',count:9});
+  assert.equal(r.items.length,9); assert(r.items.includes(r.recommended)); assert.equal(r.parts.hook,r.recommended.text); });
+ok('new tools empty/invalid rejected', () => { for (const c of [C['full-pack'],C['upload-pack'],C['hook-snap']]) {
+  assert.throws(() => c.run({topic:'  ',keywords:'',platform:'youtube',language:'ko',duration:30,count:9}));
+  assert.throws(() => c.run({topic:'주제',keywords:'',platform:'vimeo',language:'ko',duration:30,count:9})); }
+  assert.throws(() => C['full-pack'].run({topic:'주제',keywords:'',platform:'youtube',language:'ko',duration:601}));
+  assert.throws(() => C['hook-snap'].run({topic:'주제',keywords:'',platform:'youtube',language:'ko',count:13})); });
+ok('new tools PII stripped + double space ok', () => { for (const c of [C['full-pack'],C['upload-pack'],C['hook-snap']]) {
+  const r = c.run({topic:'제주 카페 test@example.com 010-1234-5678',keywords:'오션뷰',platform:'youtube',language:'ko',duration:30,count:6});
+  assert(noPII(r.text)); assert(r.warnings.length>=1);
+  assert.equal(c.run({topic:'제주  카페',keywords:'',platform:'youtube',language:'ko',duration:30,count:6}).warnings.length,0); } });
 
 console.log('\n' + passed + ' tests passed');

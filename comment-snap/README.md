@@ -16,7 +16,7 @@ Creates reply candidates by purpose. Unknown facts stay as placeholders for you 
 
 ### 결과 활용법
 
-- 후보 하나를 골라 댓글창에 붙여 넣으세요.
+- 후보 하나를 골라 댓글창에 붙여 넣으세요. ‘1번 후보만 복사’ 버튼으로 첫 후보만 바로 복사할 수 있고, 질문으로 보이는 댓글에 다른 목적을 고르면 알려줍니다. ‘예시 채우기’·‘지우기’ 버튼과 결과 글자 수·줄 수 표시가 있습니다.
 - 자리표시자가 있으면 실제 내용으로 바꾼 뒤 게시하세요.
 - 같은 답글을 반복하지 않게 댓글마다 다르게 고르세요.
 
@@ -35,7 +35,7 @@ Note: Unknown facts stay as placeholders. Fill them in before sending.
 
 ### Using the result
 
-- Pick one reply and paste it into the comment box.
+- Pick one reply and paste it into the comment box. Copy first reply only copies just the first candidate, and a question-like comment with another purpose triggers a hint. Fill example, Clear, and a result character/line count are included.
 - Replace any placeholder with the real answer before posting.
 - Vary your pick so replies do not repeat.
 

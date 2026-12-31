@@ -16,7 +16,7 @@ Paste a script and duration to get SRT/VTT timed proportionally to sentence leng
 
 ### 결과 활용법
 
-- SRT 부분만 복사해 파일 이름을 .srt로 저장하세요.
+- SRT 부분만 복사해 파일 이름을 .srt로 저장하세요. ‘SRT만 복사’·‘VTT만 복사’ 버튼으로 필요한 형식만 바로 복사할 수 있고, ‘예시 채우기’·‘지우기’ 버튼과 결과 글자 수·줄 수 표시가 있습니다.
 - 유튜브 스튜디오 자막 업로드나 편집 프로그램 자막 트랙에 넣으세요.
 - VTT는 웹 플레이어용입니다. 둘 중 필요한 하나만 쓰면 됩니다.
 
@@ -35,7 +35,7 @@ Note: It does not transcribe audio. Timing is split by sentence length, so check
 
 ### Using the result
 
-- Copy only the SRT part and save it with a .srt file name.
+- Copy only the SRT part and save it with a .srt file name. Use the Copy SRT only / Copy VTT only buttons, Fill example, Clear, and the result character/line count.
 - Upload it in YouTube Studio captions or your editor's caption track.
 - VTT is for web players. Use whichever one you need.
 

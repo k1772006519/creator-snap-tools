@@ -16,7 +16,7 @@ Validates a YouTube link and plans non-overlapping segments, prioritizing reacti
 
 ### 결과 활용법
 
-- 계획의 구간 시간대로 원본을 잘라 편집하세요.
+- 계획의 구간 시간대로 원본을 잘라 편집하세요. "구간 시간만 복사" 버튼으로 시간 목록만 복사할 수 있습니다.
 - 제목 후보와 자막 첫 줄은 숏츠 제목과 첫 화면 자막으로 쓰세요.
 - 자르기 전에 원본 구간을 직접 확인하세요.
 
@@ -35,7 +35,7 @@ Note: This only plans segments. It does not download, cut, or edit video.
 
 ### Using the result
 
-- Cut the original video at the planned segment times.
+- Cut the original video at the planned segment times. The "Copy segment times" button copies just the time list.
 - Use the title idea and first caption line for the Short.
 - Watch each segment before cutting.
 

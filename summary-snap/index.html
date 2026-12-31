@@ -20,7 +20,7 @@ button:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--in
 button.secondary{background:#fff;color:var(--ink)}
 button.secondary:hover{background:var(--card)}
 #out{min-height:260px;white-space:pre-wrap;background:var(--card)}
-#msg{color:var(--deep);min-height:28px;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
+#msg{color:var(--deep);min-height:28px;white-space:pre-line;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
 :focus-visible{outline:3px solid #4FB3E8;outline-offset:3px}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
@@ -50,6 +50,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 대본을 붙여 넣으세요"></textarea><label for="points">핵심 포인트 수 (3~7) / Number of key points (3-7)</label><input id="points" data-field type="number" value="3"><label><input id="chapters" data-field type="checkbox" style="width:auto"> 챕터 포함 (원문 타임스탬프만 사용) / Include chapters (source timestamps only)</label>
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button id="copyOne" class="secondary" type="button">한 줄 요약만 복사 / Copy one-line summary</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
@@ -59,15 +60,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <script data-core>
 
 function cleanText(v){let s=String(v??'');let removed=false;
- const before=s;
- s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
- s=s.replace(/<[^>]+>/g,' ');
- s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
- s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
- s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ const sub=re=>{s=s.replace(re,()=>{removed=true;return ' ';});};
+ sub(/<script[\s\S]*?<\/script>/gi);sub(/<style[\s\S]*?<\/style>/gi);
+ sub(/<[^>]+>/g);
+ sub(/https?:\/\/[^\s]+/gi);sub(/www\.[^\s]+/gi);
+ sub(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi);
+ sub(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g);
+ sub(/\b\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}\b/g);
+ sub(/\b\d{6}[- ]?[1-4]\d{6}\b/g);sub(/\b\d{13,}\b/g);
+ s=s.replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'").replace(/&nbsp;/gi,' ');
  s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
  s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- removed = s!==before.trim();
  return {text:s,removed};}
 function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
 function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
@@ -79,22 +82,33 @@ function hasDigit(s){return /\d/.test(s);}
 
 
 function run(input){const warnings=[];const raw=String(input.text||'');
- const chapters=[];for(const line of raw.split(/\n/)){const m=line.match(/^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—]?\s*(.+)$/);if(m)chapters.push(m[1]+' '+cleanText(m[2]).text);}
+ const chapterMap=new Map();let badChapters=0;
+ for(const line of raw.split(/\n/)){const m=line.match(/^\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*[-–—]?\s*(.+)$/);if(!m)continue;
+  const sec=m[3]!==undefined?Number(m[1])*3600+Number(m[2])*60+Number(m[3]):Number(m[1])*60+Number(m[2]);
+  const title=cleanText(m[4]).text;
+  if(Number(m[2])>=60||(m[3]!==undefined&&Number(m[3])>=60)||!title||chapterMap.has(sec)){badChapters++;continue;}
+  const fmtT=m[3]!==undefined?Number(m[1])+':'+String(Number(m[2])).padStart(2,'0')+':'+m[3]:String(Number(m[1])).padStart(2,'0')+':'+m[2];
+  chapterMap.set(sec,fmtT+' '+title);}
+ const chapters=[...chapterMap.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  const c=need(raw,'원문 / Source text');warnRemoved(warnings,c);
  const points=intIn(input.points,3,7,'핵심 포인트 수 / Key points');
  const body=c.text.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g,' ');
- const sentences=body.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=8&&/[0-9A-Za-z가-힣]/.test(s));
+ const seenSent=new Set();
+ const sentences=body.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=8&&/[0-9A-Za-z가-힣]/.test(s)).filter(s=>{const k=s.toLowerCase().replace(/\s+/g,' ');if(seenSent.has(k))return false;seenSent.add(k);return true;});
  if(!sentences.length)throw new Error('요약할 문장이 부족합니다. / Not enough sentences to summarize.');
  const freq=new Map();for(const w of body.toLowerCase().match(/[0-9a-z가-힣]{2,}/g)||[])freq.set(w,(freq.get(w)||0)+1);
- const scored=sentences.map((s,i)=>{let score=0;for(const w of s.toLowerCase().match(/[0-9a-z가-힣]{2,}/g)||[])score+=freq.get(w)||0;return{s,i,score};});
+ const scored=sentences.map((s,i)=>{const words=s.toLowerCase().match(/[0-9a-z가-힣]{2,}/g)||[];let score=0;for(const w of words)score+=freq.get(w)||0;return{s,i,score:score/Math.sqrt(Math.max(1,words.length))};});
  const top=[...scored].sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,Math.min(points,scored.length)).sort((a,b)=>a.i-b.i);
  if(top.length<points)warnings.push('문장이 부족해 핵심 포인트는 '+top.length+'개입니다. / Only '+top.length+' key points available.');
- if(input.chapters&&!chapters.length)warnings.push('원문에 타임스탬프가 없어 챕터를 만들지 않았습니다. / No timestamps in source; no chapters invented.');
- const one=top[0].s;const quote=[...sentences].sort((a,b)=>Math.abs(a.length-60)-Math.abs(b.length-60))[0];
+ if(input.chapters&&!chapters.length&&!badChapters)warnings.push('줄 시작에 타임스탬프가 없어 챕터를 만들지 않았습니다. 챕터는 \'00:00 제목\'처럼 줄 맨 앞에 써 주세요. / No line-start timestamps in source; no chapters invented. Write chapters like \'00:00 Title\' at the start of a line.');
+ if(input.chapters&&badChapters)warnings.push('형식이 잘못됐거나 중복된 챕터 '+badChapters+'개를 제외했습니다. / Excluded '+badChapters+' invalid or duplicate chapters.');
+ if(input.chapters&&chapters.length&&!chapterMap.has(0))warnings.push('챕터가 00:00에서 시작하지 않습니다. 유튜브 챕터는 00:00부터 시작해야 합니다. / Chapters do not start at 00:00; YouTube chapters must start at 00:00.');
+ if(!input.chapters&&chapters.length)warnings.push('원문에 타임스탬프가 있습니다. 챕터를 보려면 챕터 포함을 켜세요. / Timestamps found; turn on Include chapters to see them.');
+ const one=[...scored].sort((a,b)=>b.score-a.score||a.i-b.i)[0].s;const quote=[...sentences].sort((a,b)=>Math.abs(a.length-60)-Math.abs(b.length-60))[0];
  let text='한 줄 요약 / One-line\n'+one+'\n\n요약 / Summary\n'+top.map(x=>x.s).join(' ')+'\n\n핵심 포인트 / Key points\n'+top.map(x=>'- '+x.s).join('\n');
  if(input.chapters&&chapters.length)text+='\n\n챕터 / Chapters\n'+chapters.join('\n');
  text+='\n\n인용 / Quote\n"'+quote+'"';
- return{text,warnings,chapters,points:top.map(x=>x.s)};}
+ return{text,warnings,chapters,points:top.map(x=>x.s),oneLine:one};}
 globalThis.ToolCore={run};
 
 </script>
@@ -102,7 +116,9 @@ globalThis.ToolCore={run};
 
 const $=id=>document.getElementById(id);
 function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
-$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+let lastResult=null;
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());lastResult=r;$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){lastResult=null;$('out').value='';$('msg').textContent=e.message;}});
+$('copyOne').addEventListener('click',async()=>{if(!lastResult){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}const t=lastResult.oneLine;try{await navigator.clipboard.writeText(t);$('msg').textContent='한 줄 요약만 복사했습니다. / One-line summary copied.';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand('copy');ta.remove();$('msg').textContent=ok?'한 줄 요약만 복사했습니다. / One-line summary copied.':'복사가 막혔습니다. 결과에서 한 줄 요약을 직접 선택해 복사하세요. / Copy blocked; select the one-line summary manually.';}});
 $('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
  try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
  catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});

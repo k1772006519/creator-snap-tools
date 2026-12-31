@@ -20,7 +20,7 @@ button:active{transform:translateY(2px) scale(.96);box-shadow:1px 1px 0 var(--in
 button.secondary{background:#fff;color:var(--ink)}
 button.secondary:hover{background:var(--card)}
 #out{min-height:260px;white-space:pre-wrap;background:var(--card)}
-#msg{color:var(--deep);min-height:28px;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
+#msg{color:var(--deep);min-height:28px;white-space:pre-line;line-height:1.55;margin:18px 0 0;font-size:.95rem;font-weight:800}
 :focus-visible{outline:3px solid #4FB3E8;outline-offset:3px}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .lang-toggle{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;padding:4px;gap:2px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
@@ -46,9 +46,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <h1>유튜브 링크 숏츠 양산기 Shorts Planner</h1><p class="sub">링크와 반응 타임스탬프로 숏츠 구간 계획을 만듭니다. 영상 다운로드·편집은 하지 않습니다. / Plan Shorts segments from a link and reaction timestamps. No downloading or editing.</p>
 <p class="note">오프라인 규칙 기반 도구입니다. AI가 아니며 입력은 브라우저 밖으로 전송되지 않습니다. / Offline rule-based tool. Not AI; input never leaves your browser.</p>
 <section class="howto"><h2>이렇게 쓰세요 / How to use</h2><ol><li>원본 유튜브 링크를 붙여 넣으세요. / Paste the original YouTube link.</li><li>원본 길이, 숏츠 구간 길이와 개수를 정하세요. / Set the original length, segment length, and count.</li><li>댓글에서 본 반응 타임스탬프를 넣고 만들기를 누르세요. / Add reaction timestamps from comments, then press Generate.</li></ol><p class="ex"><strong>예시 / Example</strong> 10분 영상 + 반응 1:20, 3분 5초 → 반응 구간을 우선한 30초 구간 5개 계획 / 10-min video plus reactions at 1:20 and 3:05 → five 30-sec segment plans, reactions first</p><p class="warn">주의: 구간 계획만 만듭니다. 영상 다운로드·자르기·편집은 하지 않습니다. / Note: This only plans segments. It does not download, cut, or edit video.</p></section>
-<label for="url">원본 유튜브 링크 / Original YouTube link</label><input id="url" data-field type="text" value="https://youtu.be/…"><label for="topic">영상 주제 (제목 후보에 사용) / Video topic (used in title ideas)</label><input id="topic" data-field type="text" value="예: 리스본 노을 드라이브"><label for="duration">원본 전체 길이(초) / Original video length (sec)</label><input id="duration" data-field type="number" value="600"><label for="segment">숏츠 한 구간 길이(초, 10~180) / Length of each Short segment (sec, 10-180)</label><input id="segment" data-field type="number" value="30"><label for="count">만들 구간 수 (1~20) / Number of segments (1-20)</label><input id="count" data-field type="number" value="5"><label for="signals">반응 타임스탬프 (예: 1:20, 3분 5초) — 댓글에서 복사 / Reaction timestamps from comments (e.g. 1:20)</label><textarea id="signals" data-field placeholder="댓글에서 본 타임스탬프를 붙여 넣으세요"></textarea>
+<label for="url">원본 유튜브 링크 / Original YouTube link</label><input id="url" data-field type="text" placeholder="https://youtu.be/…"><label for="topic">영상 주제 (제목 후보에 사용) / Video topic (used in title ideas)</label><input id="topic" data-field type="text" placeholder="예: 리스본 노을 드라이브 / e.g. Lisbon sunset drive"><label for="duration">원본 전체 길이(초) / Original video length (sec)</label><input id="duration" data-field type="number" value="600"><label for="segment">숏츠 한 구간 길이(초, 10~180) / Length of each Short segment (sec, 10-180)</label><input id="segment" data-field type="number" value="30"><label for="count">만들 구간 수 (1~20) / Number of segments (1-20)</label><input id="count" data-field type="number" value="5"><label for="signals">반응 타임스탬프 (예: 1:20, 3분 5초) — 댓글에서 복사 / Reaction timestamps from comments (e.g. 1:20)</label><textarea id="signals" data-field placeholder="댓글에서 본 타임스탬프를 붙여 넣으세요"></textarea>
 <button id="run" type="button">만들기 / Generate</button>
 <button id="copy" class="secondary" type="button">복사 / Copy</button>
+<button id="copyTimes" class="secondary" type="button">구간 시간만 복사 / Copy segment times</button>
 <button id="download" class="secondary" type="button">.txt 다운로드 / Download</button>
 <p id="msg" role="status"></p>
 <label for="out">결과 / Result</label><textarea id="out" readonly></textarea>
@@ -58,15 +59,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <script data-core>
 
 function cleanText(v){let s=String(v??'');let removed=false;
- const before=s;
- s=s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
- s=s.replace(/<[^>]+>/g,' ');
- s=s.replace(/https?:\/\/[^\s]+/gi,' ').replace(/www\.[^\s]+/gi,' ');
- s=s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,' ');
- s=s.replace(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g,' ');
+ const sub=re=>{s=s.replace(re,()=>{removed=true;return ' ';});};
+ sub(/<script[\s\S]*?<\/script>/gi);sub(/<style[\s\S]*?<\/style>/gi);
+ sub(/<[^>]+>/g);
+ sub(/https?:\/\/[^\s]+/gi);sub(/www\.[^\s]+/gi);
+ sub(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi);
+ sub(/(?:\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}/g);
+ sub(/\b\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}\b/g);
+ sub(/\b\d{6}[- ]?[1-4]\d{6}\b/g);sub(/\b\d{13,}\b/g);
+ s=s.replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'").replace(/&nbsp;/gi,' ');
  s=s.replace(/\uFEFF/g,'').replace(/[\u200B-\u200D]/g,' ');
  s=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- removed = s!==before.trim();
  return {text:s,removed};}
 function need(v,label){const c=cleanText(v);if(!/[0-9A-Za-z가-힣]/.test(c.text))throw new Error(label+' 입력이 필요합니다. / '+label+' is required.');return c;}
 function keywords(v){const c=cleanText(v);const seen=new Set(),out=[];
@@ -83,16 +86,20 @@ function parseYouTube(url){let s=String(url||'').trim();if(!s)throw new Error('�
  if(host==='youtu.be')id=u.pathname.split('/')[1]||'';
  else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
   if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
-  else{const m=u.pathname.match(/^\/(?:shorts|live|embed)\/([^/?#]+)/);id=m?m[1]:'';}}
+  else{const m=u.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/?#]+)/);id=m?m[1]:'';}}
  if(!/^[A-Za-z0-9_-]{11}$/.test(id))throw new Error('유튜브 영상 링크가 아닙니다. / Not a YouTube video link.');
  return id;}
 function parseSignals(text,duration,warnings){const counts=new Map();let invalid=0;
- const re=/(?:(\d+)\s*시간\s*)?(?:(\d+)\s*분\s*)?(?:(\d+)\s*초)|(\d+):([0-5]\d)(?::([0-5]\d))?/g;let m;
- while((m=re.exec(String(text||'')))){let sec;
-  if(m[4]!==undefined)sec=m[6]!==undefined?Number(m[4])*3600+Number(m[5])*60+Number(m[6]):Number(m[4])*60+Number(m[5]);
-  else sec=Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0);
-  if(sec<0||sec>=duration){invalid++;continue;}counts.set(sec,Math.min(3,(counts.get(sec)||0)+1));}
- if(invalid)warnings.push('전체 길이를 벗어난 타임스탬프 '+invalid+'개를 제외했습니다. / Excluded '+invalid+' out-of-range timestamps.');
+ const src=String(text||'');
+ const re=/((?:\d+\s*(?:시간|분|초|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\s*){1,3})|(\d+):(\d{1,2})(?::(\d{1,2}))?/gi;let m;
+ const mult=u=>/^(시간|h)/i.test(u)?3600:/^(분|m)/i.test(u)?60:1;
+ while((m=re.exec(src))){let sec=0,bad=src[m.index-1]==='-';
+  if(m[2]!==undefined){const a=Number(m[2]),b=Number(m[3]);
+   if(m[4]!==undefined){if(b>=60||Number(m[4])>=60)bad=true;sec=a*3600+b*60+Number(m[4]);}
+   else{if(b>=60)bad=true;sec=a*60+b;}}
+  else{for(const u of m[1].matchAll(/(\d+)\s*(시간|분|초|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)/gi))sec+=Number(u[1])*mult(u[2]);}
+  if(bad||sec<0||sec>=duration){invalid++;continue;}counts.set(sec,Math.min(3,(counts.get(sec)||0)+1));}
+ if(invalid)warnings.push('범위를 벗어나거나 형식이 잘못된 타임스탬프 '+invalid+'개를 제외했습니다. / Excluded '+invalid+' out-of-range or invalid timestamps.');
  return counts;}
 function run(input){const warnings=[];const id=parseYouTube(input.url);
  const topicC=need(input.topic,'주제 / Topic');warnRemoved(warnings,topicC);
@@ -110,9 +117,9 @@ function run(input){const warnings=[];const id=parseYouTube(input.url);
    return{start,end:start+seg,score};}).sort((a,b)=>b.score-a.score||a.start-b.start);
  const chosen=[];for(const c of cand){if(chosen.some(x=>c.start<x.end&&x.start<c.end))continue;chosen.push(c);if(chosen.length>=use)break;}
  chosen.sort((a,b)=>a.start-b.start);
- const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
- const lines=chosen.map((c,i)=>(i+1)+'. '+fmt(c.start)+'~'+fmt(c.end)+' (점수/score '+c.score+')\n   제목 후보: '+topicC.text+' 핵심 순간\n   자막 첫 줄: 여기서 분위기가 바뀝니다\n   설명: 원본 https://youtu.be/'+id+' 의 '+fmt(c.start)+' 구간 계획입니다. 실제 편집 전 원본을 확인하세요.');
- return{text:'영상 ID / Video ID: '+id+'\n주제 / Topic: '+topicC.text+'\n\n'+lines.join('\n\n'),warnings,videoId:id,segments:chosen};}
+ const fmt=s=>s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const lines=chosen.map((c,i)=>(i+1)+'. '+fmt(c.start)+'~'+fmt(c.end)+' (점수/score '+c.score+')\n   제목 후보: '+topicC.text+(c.score>0?' 반응이 몰린 순간':' 구간 '+(i+1)+' 핵심 장면')+'\n   자막 첫 줄: '+(c.score>0?'댓글 반응이 몰린 장면입니다':'여기서 분위기가 바뀝니다')+'\n   설명: 원본 https://youtu.be/'+id+' 의 '+fmt(c.start)+' 구간 계획입니다. 실제 편집 전 원본을 확인하세요.');
+ return{text:'영상 ID / Video ID: '+id+'\n주제 / Topic: '+topicC.text+'\n\n'+lines.join('\n\n'),warnings,videoId:id,segments:chosen,times:chosen.map((c,i)=>(i+1)+'. '+fmt(c.start)+'~'+fmt(c.end))};}
 globalThis.ToolCore={run,parseYouTube};
 
 </script>
@@ -120,7 +127,9 @@ globalThis.ToolCore={run,parseYouTube};
 
 const $=id=>document.getElementById(id);
 function collect(){const o={};document.querySelectorAll('[data-field]').forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value;});return o;}
-$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());$('out').value=r.text;$('msg').textContent=(r.warnings||[]).join('\n');}catch(e){$('out').value='';$('msg').textContent=e.message;}});
+let lastResult=null;
+$('run').addEventListener('click',()=>{try{const r=ToolCore.run(collect());lastResult=r;$('out').value=r.text;$('msg').textContent=[...(r.warnings||[]),'구간 '+r.segments.length+'개 / '+r.segments.length+' segments'].join('\n');}catch(e){lastResult=null;$('out').value='';$('msg').textContent=e.message;}});
+$('copyTimes').addEventListener('click',async()=>{if(!lastResult){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}const t=lastResult.times.join('\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='구간 시간만 복사했습니다. / Segment times copied.';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand('copy');ta.remove();$('msg').textContent=ok?'구간 시간만 복사했습니다. / Segment times copied.':'복사가 막혔습니다. 결과에서 구간 시간을 직접 선택해 복사하세요. / Copy blocked; select the segment times manually.';}});
 $('copy').addEventListener('click',async()=>{const t=$('out').value;if(!t){$('msg').textContent='먼저 결과를 만드세요. / Generate a result first.';return;}
  try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했습니다. / Copied.';}
  catch(e){$('out').focus();$('out').select();const ok=document.execCommand&&document.execCommand('copy');$('msg').textContent=ok?'복사했습니다. / Copied.':'복사가 막혔습니다. 결과를 직접 선택해 복사하세요. / Copy blocked; select the result manually.';}});
