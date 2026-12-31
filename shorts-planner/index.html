@@ -168,4 +168,25 @@ $('download').addEventListener('click',()=>{const t=$('out').value;if(!t){$('msg
   apply();
 })();
 </script>
+<script>
+/* Shortcut link support: ?fieldId=value fills inputs and auto-runs.
+   Siri Shortcuts / Bixby quick commands open these links. */
+(function(){
+  try{
+    var p=new URLSearchParams(location.search), applied=false;
+    document.querySelectorAll('[data-field]').forEach(function(el){
+      if(!el.id || !p.has(el.id)) return;
+      var v=p.get(el.id);
+      if(el.type==='checkbox'){ el.checked=/^(1|true|yes|on)$/i.test(v); applied=true; }
+      else if(el.tagName==='SELECT'){
+        var ok=false;
+        for(var i=0;i<el.options.length;i++){ if(el.options[i].value===v){ ok=true; break; } }
+        if(ok){ el.value=v; applied=true; }
+      }
+      else { el.value=v; applied=true; }
+    });
+    if(applied){ var b=document.getElementById('run'); if(b) b.click(); }
+  }catch(e){/* bad params are ignored */}
+})();
+</script>
 </body></html>

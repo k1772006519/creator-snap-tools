@@ -71,4 +71,23 @@ ok('summary en', () => { const r = C['summary-snap'].run({text:'The tram climbs 
 ok('summary no timestamps -> no invented chapters', () => { const r = C['summary-snap'].run({text:'첫 문장입니다 길게 씁니다. 둘째 문장도 길게 씁니다. 셋째 문장 역시 길게 씁니다.',points:3,chapters:true}); assert.equal(r.chapters.length,0); assert(r.warnings.length>=1); });
 ok('summary PII stripped + empty rejected', () => { const r = C['summary-snap'].run({text:'겨울 캠핑을 시작합니다. 문의는 test@example.com 입니다. 모닥불이 따뜻합니다. 밤하늘이 맑습니다.',points:3,chapters:false}); assert(noPII(r.text)); assert.throws(() => C['summary-snap'].run({text:'😀😀',points:3,chapters:false})); assert.throws(() => C['summary-snap'].run({text:src,points:8,chapters:true})); });
 
+// shortcut link params (?field=value autofill + autorun)
+ok('shortcut params present in all tools', () => {
+  for (const slug of tools) {
+    const html = fs.readFileSync(path.join(root, slug, 'index.html'), 'utf8');
+    assert(html.includes('URLSearchParams(location.search)'), slug + ': param parsing');
+    assert(html.includes("querySelectorAll('[data-field]')"), slug + ': field fill');
+    assert(html.includes("getElementById('run')"), slug + ': autorun');
+  }
+  const landing = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert(landing.includes('id="shortcut"') && landing.includes('id="scTool"'), 'landing shortcut section');
+});
+ok('shortcut param parsing values', () => {
+  const p = new URLSearchParams('?topic=%EC%A0%9C%EC%A3%BC%EC%97%AC%ED%96%89&platform=youtube&language=ko&count=15&bogus=1');
+  assert.equal(p.get('topic'), '제주여행');
+  assert.equal(p.get('platform'), 'youtube');
+  assert.equal(p.get('count'), '15');
+  assert.equal(p.has('missing'), false);
+});
+
 console.log('\n' + passed + ' tests passed');

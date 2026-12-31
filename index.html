@@ -185,6 +185,51 @@
   .card:focus-visible{outline-offset:5px; border-radius:28px}
   .search input:focus-visible{outline:none}
 
+
+  /* shortcut connect section */
+  .shortcut{position:relative; z-index:1; margin-top:64px; background:#fff;
+    border:2.5px solid var(--ink); border-radius:32px; box-shadow:6px 7px 0 var(--ink);
+    padding:38px 34px 34px; transform:rotate(-.3deg)}
+  .shortcut h2{font-size:clamp(1.7rem,4.5vw,2.3rem); margin:0 0 10px; letter-spacing:-.03em; font-weight:900}
+  .shortcut h2 .grad{color:var(--coral-deep);
+    background:linear-gradient(transparent 62%, rgba(255,197,61,.65) 62%, rgba(255,197,61,.65) 94%, transparent 94%);
+    padding:0 .06em; border-radius:.12em}
+  .shortcut .sub{color:var(--muted); font-weight:600; line-height:1.7; margin:0 0 26px; max-width:680px}
+  .builder{display:grid; grid-template-columns:210px 1fr; gap:14px; align-items:end;
+    background:#FFF3D6; border:2.5px solid var(--ink); border-radius:24px; padding:22px;
+    box-shadow:4px 5px 0 var(--ink)}
+  .builder label{display:block; font-weight:900; font-size:.9rem; margin:0 0 8px}
+  .builder select,.builder input[type="text"]{width:100%; padding:14px 18px; border-radius:999px;
+    border:2.5px solid var(--ink); background:#fff; color:var(--ink); font:inherit; font-weight:700;
+    outline:none; box-shadow:3px 3px 0 var(--ink); transition:box-shadow .3s, transform .35s var(--bounce)}
+  .builder select:focus,.builder input[type="text"]:focus{box-shadow:4px 5px 0 var(--coral); transform:translateY(-2px)}
+  .builder .out{grid-column:1/-1; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .builder .out input{flex:1 1 300px; padding:14px 18px; border-radius:999px; border:2.5px dashed var(--faint);
+    background:#fff; color:var(--muted); font:inherit; font-size:.9rem; font-weight:700; outline:none}
+  .builder .status{grid-column:1/-1; min-height:1.4em; margin:0; color:var(--coral-deep); font-weight:800; font-size:.92rem}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:22px; margin-top:28px}
+  .step-card{border:2.5px solid var(--ink); border-radius:24px; padding:24px 24px 20px;
+    box-shadow:4px 5px 0 var(--ink); transition:transform .45s var(--bounce), box-shadow .35s}
+  .step-card:nth-child(1){background:#DDF0FC; transform:rotate(-.6deg)}
+  .step-card:nth-child(2){background:#D9F5E9; transform:rotate(.6deg)}
+  .step-card:hover{transform:translateY(-5px) rotate(0deg); box-shadow:6px 10px 0 var(--ink)}
+  .step-card h3{margin:0 0 14px; font-size:1.15rem; font-weight:900; letter-spacing:-.02em}
+  .step-card ol{margin:0; padding-left:1.35em; line-height:1.75; font-weight:600; color:#4A3833}
+  .step-card .say{display:inline-block; margin-top:14px; background:#fff; border:2.5px solid var(--ink);
+    border-radius:999px; padding:7px 16px; font-weight:900; font-size:.92rem;
+    box-shadow:2.5px 2.5px 0 var(--ink); transform:rotate(-1.4deg)}
+  .examples{margin-top:28px}
+  .examples h3{margin:0 0 14px; font-size:1.05rem; font-weight:900}
+  .examples ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px}
+  .examples a{display:inline-block; padding:9px 17px; border-radius:999px; background:#fff;
+    border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); color:var(--ink);
+    font-weight:800; font-size:.9rem; text-decoration:none;
+    transition:transform .4s var(--bounce), box-shadow .3s}
+  .examples a:hover{transform:translateY(-3px) rotate(-1deg); box-shadow:4px 6px 0 var(--ink); color:var(--coral-deep)}
+  @media (max-width:560px){
+    .shortcut{padding:30px 20px 26px}
+    .builder{grid-template-columns:1fr; padding:18px}
+  }
   @media (max-width:560px){
     main{padding:40px 16px 56px}
     .grid{grid-template-columns:1fr; gap:20px}
@@ -311,6 +356,71 @@
     <p data-ko="<b>찾는 도구가 없어요.</b><br>다른 말로 검색해 보세요. 예: 자막, 댓글, hashtag" data-en="<b>No tool matches that.</b><br>Try another word — e.g. caption, comment, 자막"><b>찾는 도구가 없어요.</b><br>다른 말로 검색해 보세요. 예: 자막, 댓글, hashtag</p>
   </div>
 
+  <section class="shortcut" id="shortcut">
+    <h2 data-ko='단축어로 <span class="grad">연결하기</span>' data-en='Connect a <span class="grad">shortcut</span>'>단축어로 <span class="grad">연결하기</span></h2>
+    <p class="sub" data-ko="말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 아래에서 링크를 만들어 단축어에 넣어 보세요." data-en="Open a tool with one phrase — tell Siri or Bixby, and the tool opens with your topic and the result ready. Build a link below and drop it into a shortcut.">말 한마디로 도구 열기 — 시리나 빅스비에게 말하면 입력한 주제로 도구가 바로 열리고 결과까지 나옵니다. 아래에서 링크를 만들어 단축어에 넣어 보세요.</p>
+
+    <div class="builder">
+      <div>
+        <label for="scTool" data-ko="도구 고르기" data-en="Pick a tool">도구 고르기</label>
+        <select id="scTool">
+          <option value="hashtag-snap" data-field="topic" data-ko="해시태그뚝딱" data-en="HashtagSnap">해시태그뚝딱</option>
+          <option value="caption-snap" data-field="script" data-ko="자막뚝딱" data-en="CaptionSnap">자막뚝딱</option>
+          <option value="thumbnail-snap" data-field="topic" data-ko="썸네일뚝딱" data-en="ThumbnailSnap">썸네일뚝딱</option>
+          <option value="script-snap" data-field="topic" data-ko="대본뚝딱" data-en="ScriptSnap">대본뚝딱</option>
+          <option value="comment-snap" data-field="comment" data-ko="댓글뚝딱" data-en="CommentSnap">댓글뚝딱</option>
+          <option value="summary-snap" data-field="text" data-ko="요약뚝딱" data-en="SummarySnap">요약뚝딱</option>
+          <option value="shorts-planner" data-field="url" data-ko="숏츠 양산기" data-en="Shorts Planner">숏츠 양산기</option>
+        </select>
+      </div>
+      <div>
+        <label for="scInput" data-ko="주제 / 입력 한 줄" data-en="Topic / one-line input">주제 / 입력 한 줄</label>
+        <input id="scInput" type="text" autocomplete="off"
+          placeholder="예: 제주여행" data-ko-ph="예: 제주여행" data-en-ph="e.g. Jeju trip">
+      </div>
+      <div class="out">
+        <input id="scLink" type="text" readonly aria-label="단축어 링크 / Shortcut link">
+        <button class="copy-btn" id="scCopy" type="button"><span data-ko="링크 복사" data-en="Copy link">링크 복사</span></button>
+        <a class="copy-btn" id="scOpen" href="#" target="_blank" rel="noopener" style="text-decoration:none"><span data-ko="열어 보기" data-en="Open it">열어 보기</span></a>
+      </div>
+      <p class="status" id="scStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <h3 data-ko="시리 단축어 만들기 (아이폰)" data-en="Make a Siri Shortcut (iPhone)">시리 단축어 만들기 (아이폰)</h3>
+        <ol>
+          <li data-ko="단축어 앱에서 새 단축어를 만들고 &quot;입력 요청&quot; 동작을 넣으세요. 질문은 &quot;어떤 주제예요?&quot;처럼 적으세요." data-en="In the Shortcuts app, create a shortcut and add the &quot;Ask for Input&quot; action. Set the prompt to something like &quot;What topic?&quot;">단축어 앱에서 새 단축어를 만들고 "입력 요청" 동작을 넣으세요. 질문은 "어떤 주제예요?"처럼 적으세요.</li>
+          <li data-ko="&quot;URL 열기&quot; 동작을 넣고, 위에서 만든 링크를 붙여 넣은 뒤 입력값 부분만 단축어 변수(제공된 입력)로 바꾸세요." data-en="Add the &quot;Open URL&quot; action, paste the link you built above, and replace just the input value with the shortcut variable (Provided Input).">"URL 열기" 동작을 넣고, 위에서 만든 링크를 붙여 넣은 뒤 입력값 부분만 단축어 변수(제공된 입력)로 바꾸세요.</li>
+          <li data-ko="단축어 이름을 시리에게 말할 문구로 정하세요. 이제 말 한마디면 끝입니다." data-en="Name the shortcut with the phrase you will say to Siri. One phrase and you are done.">단축어 이름을 시리에게 말할 문구로 정하세요. 이제 말 한마디면 끝입니다.</li>
+        </ol>
+        <span class="say" data-ko="&quot;시리야, 해시태그 만들어 줘&quot;" data-en="&quot;Hey Siri, make hashtags&quot;">"시리야, 해시태그 만들어 줘"</span>
+      </div>
+      <div class="step-card">
+        <h3 data-ko="빅스비 단축 명령 만들기 (갤럭시)" data-en="Make a Bixby quick command (Galaxy)">빅스비 단축 명령 만들기 (갤럭시)</h3>
+        <ol>
+          <li data-ko="빅스비 설정에서 &quot;단축 명령&quot;으로 들어가 새 명령을 추가하세요." data-en="Open Bixby settings, go to &quot;Quick commands&quot;, and add a new command.">빅스비 설정에서 "단축 명령"으로 들어가 새 명령을 추가하세요.</li>
+          <li data-ko="실행할 동작으로 위에서 만든 링크를 여는 동작(브라우저에서 링크 열기)을 등록하세요." data-en="Set the action to open the link you built above in the browser.">실행할 동작으로 위에서 만든 링크를 여는 동작(브라우저에서 링크 열기)을 등록하세요.</li>
+          <li data-ko="명령 문구를 정하고 저장하세요. 갤럭시 제미나이에게도 같은 링크를 열어 달라고 할 수 있습니다." data-en="Choose your command phrase and save. On Galaxy, Gemini can open the same link too.">명령 문구를 정하고 저장하세요. 갤럭시 제미나이에게도 같은 링크를 열어 달라고 할 수 있습니다.</li>
+        </ol>
+        <span class="say" data-ko="&quot;하이 빅스비, 해시태그 열어 줘&quot;" data-en="&quot;Hi Bixby, open hashtags&quot;">"하이 빅스비, 해시태그 열어 줘"</span>
+      </div>
+    </div>
+
+    <div class="examples">
+      <h3 data-ko="예시 링크 — 눌러서 바로 결과 보기" data-en="Example links — tap to see a result">예시 링크 — 눌러서 바로 결과 보기</h3>
+      <ul>
+      <li><a href="caption-snap/?script=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.+%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EB%B0%94%EB%8B%A4%EB%A5%BC+%EB%B4%85%EB%8B%88%EB%8B%A4%21&duration=30"><span data-ko="자막뚝딱 예시" data-en="CaptionSnap example">자막뚝딱 예시</span></a></li>
+      <li><a href="thumbnail-snap/?topic=%EC%A0%9C%EC%A3%BC+%EC%B9%B4%ED%8E%98+%ED%88%AC%EC%96%B4"><span data-ko="썸네일뚝딱 예시" data-en="ThumbnailSnap example">썸네일뚝딱 예시</span></a></li>
+      <li><a href="script-snap/?topic=%EC%9E%90%EC%B7%A8%EC%83%9D+%EB%83%89%EC%9E%A5%EA%B3%A0+%EC%A0%95%EB%A6%AC&duration=30"><span data-ko="대본뚝딱 예시" data-en="ScriptSnap example">대본뚝딱 예시</span></a></li>
+      <li><a href="comment-snap/?comment=%EC%98%81%EC%83%81+%EB%84%88%EB%AC%B4+%EC%A2%8B%EC%95%84%EC%9A%94%21"><span data-ko="댓글뚝딱 예시" data-en="CommentSnap example">댓글뚝딱 예시</span></a></li>
+      <li><a href="hashtag-snap/?topic=%EC%A0%9C%EC%A3%BC%EC%97%AC%ED%96%89&platform=youtube&language=ko&count=15"><span data-ko="해시태그뚝딱 예시" data-en="HashtagSnap example">해시태그뚝딱 예시</span></a></li>
+      <li><a href="summary-snap/?text=00%3A00+%EC%8B%9C%EC%9E%91%0A%EC%98%A4%EB%8A%98%EC%9D%80+%EC%A0%9C%EC%A3%BC+%EC%97%AC%ED%96%89%EC%9D%84+%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4.+%EB%B0%94%EB%8B%A4%EC%99%80+%EC%B9%B4%ED%8E%98%EB%A5%BC+%EB%91%98%EB%9F%AC%EB%B4%85%EB%8B%88%EB%8B%A4."><span data-ko="요약뚝딱 예시" data-en="SummarySnap example">요약뚝딱 예시</span></a></li>
+      <li><a href="shorts-planner/?topic=%EB%A6%AC%EC%8A%A4%EB%B3%B8+%EB%85%B8%EC%9D%84+%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C"><span data-ko="숏츠 양산기 예시 (링크 입력)" data-en="Shorts Planner example (add a link)">숏츠 양산기 예시 (링크 입력)</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <footer>
     <span data-ko="깃허브 버전은 브라우저 안에서 규칙 기반으로 동작합니다. AI인 척하지 않습니다. 입력한 내용은 어디로도 전송되지 않습니다." data-en="These GitHub versions are rule-based in your browser. They do not pretend to be AI, and your input is never sent anywhere.">깃허브 버전은 브라우저 안에서 규칙 기반으로 동작합니다. AI인 척하지 않습니다. 입력한 내용은 어디로도 전송되지 않습니다.</span><br>
     <span data-ko="소스 보기" data-en="Source">소스 보기</span>: <a href="https://github.com/k1772006519/creator-snap-tools">github.com/k1772006519/creator-snap-tools</a>
@@ -422,6 +532,58 @@
       });
     });
   }
+})();
+</script>
+
+<script>
+/* Shortcut link builder */
+(function(){
+  var STR={
+    ko:{copied:'링크를 복사했어요. 단축어의 "URL 열기"에 붙여 넣으세요.',
+        copyFail:'복사가 막혔어요. 링크 칸을 눌러 직접 복사해 주세요.',
+        ph:{'hashtag-snap':'예: 제주여행','caption-snap':'예: 안녕하세요. 오늘은 제주 바다를 봅니다!',
+            'thumbnail-snap':'예: 제주 카페 투어','script-snap':'예: 자취생 냉장고 정리',
+            'comment-snap':'예: 영상 너무 좋아요!','summary-snap':'예: 대본 원문을 붙여 넣으세요',
+            'shorts-planner':'예: https://youtu.be/영상주소'}},
+    en:{copied:'Link copied. Paste it into the "Open URL" action of your shortcut.',
+        copyFail:'Copy was blocked. Tap the link field and copy it manually.',
+        ph:{'hashtag-snap':'e.g. Jeju trip','caption-snap':'e.g. Hello. Today we see the Jeju sea!',
+            'thumbnail-snap':'e.g. Jeju cafe tour','script-snap':'e.g. Fridge clean-out tips',
+            'comment-snap':'e.g. Love this video!','summary-snap':'e.g. Paste your source text',
+            'shorts-planner':'e.g. https://youtu.be/video-id'}}
+  };
+  function curLang(){
+    try{ return localStorage.getItem('creator-snap-lang')==='en' ? 'en' : 'ko'; }catch(e){ return 'ko'; }
+  }
+  var tool=document.getElementById('scTool'), input=document.getElementById('scInput'),
+      link=document.getElementById('scLink'), open=document.getElementById('scOpen'),
+      status=document.getElementById('scStatus');
+  if(!tool||!input||!link) return;
+  function build(){
+    var opt=tool.options[tool.selectedIndex];
+    var field=opt.getAttribute('data-field');
+    var url=new URL(tool.value+'/', location.href);
+    if(input.value.trim()) url.searchParams.set(field, input.value.trim());
+    link.value=url.href; open.href=url.href;
+    input.placeholder=STR[curLang()].ph[tool.value]||'';
+  }
+  tool.addEventListener('change',build);
+  input.addEventListener('input',build);
+  document.getElementById('langKo').addEventListener('click',function(){setTimeout(build,0);});
+  document.getElementById('langEn').addEventListener('click',function(){setTimeout(build,0);});
+  document.getElementById('scCopy').addEventListener('click',function(){
+    function fallback(){
+      link.select(); var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){}
+      status.textContent=ok?STR[curLang()].copied:STR[curLang()].copyFail;
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link.value).then(function(){
+        status.textContent=STR[curLang()].copied;
+      },fallback);
+    }else{ fallback(); }
+  });
+  build();
 })();
 </script>
 </body>

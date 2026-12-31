@@ -2,9 +2,9 @@
 
 **바로 써 보기 / Try it now: https://k1772006519.github.io/creator-snap-tools/**
 
-오프라인으로 동작하는 단일 HTML 크리에이터 도구 모음입니다. 각 폴더의 `index.html`을 브라우저에서 열면 바로 사용할 수 있습니다. 인터넷 연결, 서버, API 키가 필요 없습니다.
+오프라인으로 동작하는 단일 HTML 크리에이터 도구 모음입니다. 시리 단축어·빅스비 단축 명령으로 말 한마디에 도구를 열 수도 있습니다. 각 폴더의 `index.html`을 브라우저에서 열면 바로 사용할 수 있습니다. 인터넷 연결, 서버, API 키가 필요 없습니다.
 
-Offline single-file HTML tools for creators. Open any folder's `index.html` in a browser. No internet, server, or API key needed.
+Offline single-file HTML tools for creators. You can also open them by voice with Siri Shortcuts and Bixby quick commands. Open any folder's `index.html` in a browser. No internet, server, or API key needed.
 
 ## 도구 목록 / Tools
 
@@ -35,3 +35,33 @@ node tests/run-tests.mjs
 실제 브라우저 클립보드 권한과 파일 다운로드 동작은 브라우저마다 다를 수 있습니다. 복사 실패 시 결과를 직접 선택해 복사할 수 있게 안내합니다.
 
 Clipboard permission and download behavior vary by browser. If copy is blocked, the tool tells you to select the result manually.
+
+## 단축어로 연결하기 / Shortcut links
+
+말 한마디로 도구 열기 — 시리 단축어와 빅스비 단축 명령으로 도구를 열 수 있습니다. 주소 뒤에 `?필드=값`을 붙이면 입력란이 채워지고 결과가 자동으로 나옵니다.
+
+Open a tool with one phrase — connect Siri Shortcuts or Bixby quick commands. Add `?field=value` to a tool URL and the inputs are filled in and the result runs automatically.
+
+예 / Example: `hashtag-snap/?topic=제주여행&platform=youtube&language=ko&count=15`
+
+| 도구 Tool | 파라미터 Parameters |
+|---|---|
+| 자막뚝딱 CaptionSnap | `script`, `duration`, `maxChars` |
+| 숏츠 양산기 Shorts Planner | `url`, `topic`, `duration`, `segment`, `count`, `signals` |
+| 썸네일뚝딱 ThumbnailSnap | `topic`, `keywords`, `count`, `language` (`ko`/`en`/`both`) |
+| 대본뚝딱 ScriptSnap | `topic`, `keywords`, `duration`, `language` (`ko`/`en`/`both`) |
+| 댓글뚝딱 CommentSnap | `comment`, `purpose` (`thanks`/`question`/`calm`), `count`, `language` (`ko`/`en`/`both`) |
+| 해시태그뚝딱 HashtagSnap | `topic`, `keywords`, `platform` (`youtube`/`instagram`/`tiktok`), `count`, `language` (`ko`/`en`) |
+| 요약뚝딱 SummarySnap | `text`, `points`, `chapters` (`1`/`0`) |
+
+시리 단축어: 단축어 앱에서 "입력 요청" → "URL 열기"에 링크를 넣고 입력값 부분만 단축어 변수로 교체 → 시리에게 말할 이름 정하기. 예: "시리야, 해시태그 만들어 줘"
+
+Siri Shortcut: in the Shortcuts app, add "Ask for Input", then "Open URL" with your link, replacing just the input value with the shortcut variable, then name it with the phrase you will say. E.g. "Hey Siri, make hashtags"
+
+빅스비 단축 명령: 빅스비 설정 → 단축 명령 → 새 명령 추가 → 링크 열기 동작 등록 → 명령 문구 저장. 예: "하이 빅스비, 해시태그 열어 줘". 갤럭시 제미나이도 같은 링크를 열 수 있습니다.
+
+Bixby quick command: Bixby settings → Quick commands → add a command → set the action to open your link → save your phrase. E.g. "Hi Bixby, open hashtags". Gemini on Galaxy can open the same link too.
+
+체험 페이지의 "단축어로 연결하기" 섹션에서 링크를 바로 만들 수 있습니다.
+
+Build your link in the "Connect a shortcut" section of the demo page.
